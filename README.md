@@ -14,7 +14,7 @@ It covers the whole path, from a one-line idea to a build on itch.io:
 ```mermaid
 flowchart LR
     idea([idea]) --> gdd[gdd / gdd-handsoff<br/>design interview]
-    gdd --> proto[prototype<br/>2–3 web versions]:::optional
+    gdd --> proto[game-prototype<br/>2–3 web versions]:::optional
     proto --> setup[setup-godot<br/>repo, rules, CI]
     gdd --> setup
     setup --> art[art-direction<br/>style guide]:::optional
@@ -183,7 +183,7 @@ a quick prototype of the core loop, and the lead revises it if they don't get it
 another round. You get a one-page summary: the pitch, the five decisions assumed for you (each with
 its runner-up), the playtesters' verdict, and the three likeliest ways the game fails.
 
-**2. Try the core first — `/game-sdlc:prototype`** *(optional)*
+**2. Try the core first — `/game-sdlc:game-prototype`** *(optional)*
 
 It builds two or three throwaway browser prototypes, each taking a different approach to the core
 mechanic. Each opens with what it tests and what to ignore, teaches itself in a few guided steps,
@@ -298,7 +298,7 @@ a fix agent opens a pull request that starts from a failing test.
 | `gdd` | game-sdlc | you | A GDD from a design interview with research |
 | `gdd-handsoff` | game-sdlc | you | A provisional GDD from a 30-second intake, a concept pick, a lead and an outside reviewer |
 | `gdd-core` | game-sdlc | the two above | The shared method (hidden from the menu) |
-| `prototype` | game-sdlc | you | 2–3 web prototypes, played and compared |
+| `game-prototype` | game-sdlc | you | 2–3 web prototypes, played and compared |
 | `setup-godot` | game-sdlc-godot | you | A Godot repo with rules, ADRs, hooks, GUT, CI, release |
 | `art-direction` | game-sdlc | you | A style guide every asset is generated against |
 | `style-catalog` | game-sdlc | art-direction, or you to browse | Ready-made looks to start from, matched to your game |

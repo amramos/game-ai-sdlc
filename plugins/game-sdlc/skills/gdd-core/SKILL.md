@@ -289,7 +289,7 @@ Then fix the GDD:
 
 ## 7. Next steps to offer
 
-- **`prototype`** (optional) — try versions of the core mechanic as quick web prototypes before
+- **`game-prototype`** (optional) — try versions of the core mechanic as quick web prototypes before
   committing. Recommend it when the core loop is novel or nobody is sure it's fun.
 - **`setup-godot`** — create the repository, tools and agent rules for a Godot game. (Only Godot has
   a setup skill so far; for another engine, say so.)

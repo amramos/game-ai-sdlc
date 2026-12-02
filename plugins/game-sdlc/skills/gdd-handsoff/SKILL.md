@@ -168,7 +168,7 @@ fails:
 
 ## 5. Proof by play
 
-Run the **`prototype`** skill in its hands-off form on the core loop: two variations of the chosen
+Run the **`game-prototype`** skill in its hands-off form on the core loop: two variations of the chosen
 core mechanic, played by **blind AI playtesters only** (no user play), compared on their reports.
 
 The bar: the playtesters who had the tutorial can state the goal correctly, and their median "want
@@ -181,7 +181,7 @@ toward it; what it misread goes in the summary.
 - If it still fails, say so plainly in the summary and recommend the user try the prototype
   themselves before going further; don't paper over it.
 
-Write the winning variation back into the GDD as `prototype` §4 describes (never its web layout);
+Write the winning variation back into the GDD as `game-prototype` §4 describes (never its web layout);
 throw the prototypes away.
 
 ## 6. Output
