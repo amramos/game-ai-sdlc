@@ -3,6 +3,24 @@
 What changed in each version of the `game-sdlc` and `game-sdlc-godot` plugins, newest first. Both
 plugins are released together under one version.
 
+## 0.17.0 — 2026-12-02
+
+The `prototype` skill is now `game-prototype`. Its name clashed with other skill packs that ship a skill
+called `prototype`: in Codex, Copilot, OpenCode and Antigravity, which name skills by their plain names,
+whichever pack installed second was skipped.
+
+- **Renamed:** `prototype` → `game-prototype` (run it as `/game-sdlc:game-prototype`). Nothing else about
+  the skill changed. Everything that names it follows: the README, `docs/lifecycle.md`,
+  `docs/style-catalog-design.md`, `gdd-core`, `gdd-handsoff`, and `playtest/scripts/blind_setup.py`, which
+  finds the headless runner (`proto_cli.mjs`) in the renamed folder.
+- **Unchanged:** the ordinary word "prototype", and the `prototype-report.md` file the skill writes.
+
+**Existing projects:** nothing to change in project files. Claude Code users run `/reload-plugins` after
+the update. Codex, Antigravity (and Copilot or OpenCode, if you copied the skills) re-run
+`python scripts/install_codex.py` or `python scripts/install_antigravity.py`; the old `prototype` folder
+isn't removed by the update, so delete the one the script installed (it holds a
+`.installed-by-game-sdlc` marker file) to avoid a stale copy.
+
 ## 0.16.0 — 2026-11-27
 
 Antigravity (`agy`, its desktop app and its IDE) can use the skills. It doesn't read this package's
