@@ -52,7 +52,7 @@ listed for the owner on one page.
   ways no single section shows. One blind agent builds from the GDD alone and logs every decision it
   had to invent; nothing on the first playable's path may stay open.
 
-## 2. Try it cheaply — `prototype` (optional)
+## 2. Try it cheaply — `game-prototype` (optional)
 
 **Produces:** a chosen core mechanic, written back into the GDD.
 

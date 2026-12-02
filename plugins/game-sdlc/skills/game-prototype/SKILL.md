@@ -1,5 +1,5 @@
 ---
-name: prototype
+name: game-prototype
 description: Build two or three throwaway web prototypes of a game's core mechanic from its GDD, each taking a different approach, so the user and blind AI playtesters can try them before committing to one design. Use after a GDD exists and before setting up the real project, or when the user asks to prototype, try out or compare versions of a mechanic.
 argument-hint: "The question the prototypes should answer, or nothing to derive it from the GDD"
 ---

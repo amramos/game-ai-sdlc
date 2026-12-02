@@ -32,7 +32,7 @@ FORBIDDEN = ("agents.md", "claude.md", ".claude", ".codex", ".github", "docs")
 USER_CONFIG = (".claude", ".codex")
 USER_INSTRUCTIONS = (Path(".claude") / "CLAUDE.md", Path(".codex") / "AGENTS.md")
 EXECUTABLE_SUFFIXES = {".exe", ".x86_64", ".x86_32", ".arm64", ".app", ".sh", ".bat", ".cmd"}
-PROTO_CLI = Path(__file__).resolve().parents[2] / "prototype" / "scripts" / "proto_cli.mjs"
+PROTO_CLI = Path(__file__).resolve().parents[2] / "game-prototype" / "scripts" / "proto_cli.mjs"
 
 
 def problems_inside(folder: Path) -> list[str]:
