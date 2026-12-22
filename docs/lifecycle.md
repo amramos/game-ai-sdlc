@@ -189,6 +189,27 @@ Two refinements came later:
   Codex review runner, which can't fall back silently; the blind-playtest folder; the GDD and ledger
   checks), because a script holds on every model and the users' models vary.
 
+### Build and prove — `build-and-prove` (on trial)
+
+**Produces:** the agreed checks, committed; then a pull request with the results and a one-page
+report. A bug fix or small change takes a shorter path, judged by the builder.
+
+- **Prescribe the proof, not the build.** Newer models plan and split work well by themselves, and
+  instructions on how to do it age badly. What they still can't do is vouch for their own work.
+- **"Done" is agreed before the build,** and committed, so a check that moved shows in the diff.
+- **A check can pass while the promise behind it fails.** It happens when the check measures something
+  easier than what was promised. So those say what they leave out, evidence comes from the way the
+  player meets the feature, and the reviewer judges the promise as well as the checks.
+- **The judge decides before it reads the builder's results.** Reviewers judging the work itself found
+  requirements that weren't met, and reviewers reading the report found claims the repository
+  contradicted. The two catch different things, in that order, so the results stay out of the
+  repository until the review is done.
+- **One run, one pull request.** Splitting an unattended epic gave the owner nothing: they merged the
+  pieces together anyway, and every piece cost another review. Commits keep each feature undoable.
+- **Merge only what was delivered.** With nothing stacked on the pull request, unfinished or disputed
+  work can wait for the owner, so no agent has to rule on it in their place.
+- **What isn't proven comes first.** Long reports where every row says "delivered" don't get read.
+
 ## 8. Play — `playtest`
 
 **Produces:** blind AI playtest reports and the owner's findings, mapped to fixes and tests.

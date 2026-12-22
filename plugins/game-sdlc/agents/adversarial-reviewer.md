@@ -12,11 +12,11 @@ push or run anything that changes state.
 
 A reviewer trained by a different vendor misses different things from the model that wrote the code.
 One script finds a working Codex, runs the review read-only and reports how it went:
-`codex_review.py`, in the `team-lead` skill's `scripts/` folder. Use the path your prompt gives. If it
+`codex_review.py`, in the `build-and-prove` skill's `scripts/` folder. Use the path your prompt gives. If it
 gives none, find the newest installed copy once:
 
 ```bash
-find ~/.claude/plugins -path '*/skills/team-lead/scripts/codex_review.py' 2>/dev/null | sort -V | tail -n 1
+find ~/.claude/plugins -path '*/skills/build-and-prove/scripts/codex_review.py' 2>/dev/null | sort -V | tail -n 1
 ```
 
 1. Write the review prompt, verbatim, to `<scratchpad>/review-prompt.md` (the scratchpad your prompt

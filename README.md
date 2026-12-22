@@ -272,6 +272,15 @@ doesn't stop to ask about setup:
 - every role has a capability floor, and the report names the model that filled it. If no reviewer
   at or above the floor ran, the lead leaves the PRs for you instead of merging.
 
+*New, and still being tried out:* `/game-sdlc:build-and-prove` builds a ticket, feature, epic or spec
+without prescribing how, and spends its effort on proof instead. The checks are agreed first, and the
+ones that only stand in for the real promise say what they leave out. Then it builds, gathers evidence
+from the final version, and a model from another vendor (when one is available) judges every check and
+the promise itself before it reads the builder's own results. You get one pull request, a whole epic
+included, and one page: what isn't proven first, what was decided without you, and what only you can
+judge by playing. If you chose to let agents merge at setup, it merges the work itself, but only when
+everything was delivered and the reviewer approved. Bug fixes and small changes take a short path without the outside review.
+
 **7. Play it — `/game-sdlc:playtest`**
 
 A panel of blind AI playtesters plays the real window or the game's rules as text, and reports where
@@ -307,6 +316,7 @@ a fix agent opens a pull request that starts from a failing test.
 | `feature-planning-handsoff` | game-sdlc | you | The same, decided by the lead and an outside reviewer while you're away |
 | `feature-planning-core` | game-sdlc | the two above | The shared method (hidden from the menu) |
 | `issue-tracking` | game-sdlc | agents | Epic → Feature on Linear or GitHub, statuses kept current |
+| `build-and-prove` | game-sdlc | you | A ticket, feature, epic or spec built, with an honest result for each agreed check, judged by another vendor's model where one is available |
 | `team-lead` | game-sdlc | you | An epic built by an agent team, as PRs for you to merge |
 | `team-lead-handsoff` | game-sdlc | you | The same, merged to `main` behind a checklist |
 | `game-ui` | game-sdlc | agents, or you | The ten commandments for game interfaces; a screen spec; a ranked UI review of a screen |

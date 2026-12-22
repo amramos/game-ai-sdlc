@@ -14,8 +14,8 @@ Templates for the brief, the build card, the developer, fix and reviewer prompts
 prompt and the final report are in [templates.md](templates.md). The story page is
 [story_template.html](story_template.html). The agents are this plugin's `team-developer` and
 `adversarial-reviewer` (`game-sdlc:team-developer`, `game-sdlc:adversarial-reviewer` in Claude
-Code). The Codex runner for reviews is `scripts/codex_review.py` in this skill's folder
-(`<skill>` below).
+Code). The Codex runner for reviews is `scripts/codex_review.py` in the `build-and-prove` skill's folder
+(`<build-and-prove>` below).
 
 ## 1. Settle the ask
 
@@ -83,8 +83,7 @@ the fallback), and any role that ran below its floor.
    repository. Find the gate: tests, lint, format, coverage, and how hooks run. Check that hooks are
    installed in this checkout; worktrees often lack them.
 
-   **Check the reviewer route once, before the first review**, with the Codex runner that ships with
-   this skill: `python <skill>/scripts/codex_review.py --probe`. Exit 0 means a route works; it
+   **Check the reviewer route once, before the first review**, with the Codex runner: `python <build-and-prove>/scripts/codex_review.py --probe`. Exit 0 means a route works; it
    prints `ROUTE: …`, which you record in `STATE.md`. Exit 2 means there is none: say so before
    building (in a hands-off run, in `STATE.md` and the report) and use the fallback reviewer
    knowingly; cross-vendor review is the point of the step.
@@ -125,7 +124,7 @@ the fallback), and any role that ran below its floor.
    guarantee and ask for concrete failure scenarios, no style nits.
    - **Run it through the Codex runner** when recon found a route: write the review prompt
      (templates.md) to a file in the scratchpad, then run in the background `python
-     <skill>/scripts/codex_review.py --repo <checkout> --prompt-file <prompt file> --out
+     <build-and-prove>/scripts/codex_review.py --repo <checkout> --prompt-file <prompt file> --out
      <scratchpad>/review-<n>.md`. Read only the verdict it prints and the tail of the out file; open
      more of the file only when a finding needs it.
    - **Exit 2 or 3** (no route, or the Codex run failed) means the fallback: spawn the

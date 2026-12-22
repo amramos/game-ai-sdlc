@@ -53,7 +53,7 @@ these: `Q<n>: agree`, `Q<n>: different: <answer>`, `Player (Q<n>)`, `Q<n> additi
 
 **Run it.**
 
-- Another vendor's model when one is available: `team-lead/scripts/codex_review.py --probe`, then
+- Another vendor's model when one is available: `build-and-prove/scripts/codex_review.py --probe`, then
   `--round plan --repo <project> --prompt-file <round> --out <file>`.
 - Otherwise a Claude model set explicitly: a tier below the session's.
   - Use the same model when there's none below, or when the one below is smaller than mid-size.

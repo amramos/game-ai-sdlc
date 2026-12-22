@@ -1,4 +1,4 @@
-"""Tests for team-lead's codex_review.py, with fake Codex routes in a temporary folder (no real Codex)."""
+"""Tests for build-and-prove's codex_review.py, with fake Codex routes in a temporary folder (no real Codex)."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ import tempfile
 import unittest
 
 PACKAGE = Path(__file__).resolve().parents[2]
-SCRIPT = PACKAGE / "plugins" / "game-sdlc" / "skills" / "team-lead" / "scripts" / "codex_review.py"
+SCRIPT = PACKAGE / "plugins" / "game-sdlc" / "skills" / "build-and-prove" / "scripts" / "codex_review.py"
 
 spec = importlib.util.spec_from_file_location("codex_review", SCRIPT)
 codex_review = importlib.util.module_from_spec(spec)

@@ -103,7 +103,7 @@ Then **one round reviewer**, a fresh agent per round, answers it.
 - Its brief: the round, the GDD so far, and two roles. As a skeptic: what fails, what's too big,
   what's a copy. As the profile judge (`taste-profile` §3): it reads the whole taste profile itself.
 - It agrees with each recommendation or gives a different answer with one line of reason.
-- **Run it** with `team-lead/scripts/codex_review.py --probe`, then `--round gdd --repo <folder>
+- **Run it** with `build-and-prove/scripts/codex_review.py --probe`, then `--round gdd --repo <folder>
   --prompt-file <round> --out <file>`. The script adds the reply format, kill list included (§4).
 - **Exit 0:** read `<file>`, which holds only the answers. Never open `<file stem>.owner.md`; the
   report to the user links it.
