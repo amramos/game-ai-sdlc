@@ -9,7 +9,7 @@ Hands-off runs use up Pro and Plus quotas too fast. Part of that cost is spent i
 scratch, three times over:
 
 - **gdd-handsoff §2:** each of three concepts invents a camera and medium.
-- **prototype:** when a round compares looks, each look is a full HTML build, plus its playtests.
+- **game-prototype:** when a round compares looks, each look is a full HTML build, plus its playtests.
 - **art-direction §3–4:** two or three directions × four style frames × several seeds. Every image
   the agent views costs tokens, then a cross-direction critic, seed critics and an adjustment round.
 
@@ -45,7 +45,7 @@ the catalog site (its own repository, published with GitHub Pages)   ← the sou
     style.md               ← the look, signature, readability, colour structure, pitfalls, variations
     recipe.md              ← the core, engine-neutral: rendering, materials, lights as ratios, post chain, sizes, prompt core
     framings/<camera>.md   ← one per camera the look works in: camera values, what the core changes there, its pitfalls
-    web.md                 ← three.js snippets, for prototype
+    web.md                 ← three.js snippets, for game-prototype
     godot.md               ← Godot code, tested against the web frame, for the real build
     frames/                ← key scene, character, prop, text-heavy screen, "don't", and the Godot render
     example-palette.gpl    ← the colours the frames were rendered in; an example, never the default
@@ -128,7 +128,7 @@ smears pixel edges and adds off-palette colours, and pixel-art PNGs are small an
 at quality ~85 for everything else. The long side is at most 1280 px. Dimensions, not file size,
 decide what an image costs an agent to view, so the pixel cap is what saves tokens.
 
-**`demo.html`** follows prototype's page rules: self-contained, three.js from a CDN at an exact
+**`demo.html`** follows game-prototype's page rules: self-contained, three.js from a CDN at an exact
 version, and a render loop that pauses when idle. It includes a palette switcher, so the page shows
 what §4 claims: the roles, not the hexes, make the look.
 
@@ -209,7 +209,7 @@ With "the panel picks", each of the three concepts runs §5a on its own camera a
 the entry that passes, or "built" when none does. The pick is `panel — assumed` with a runner-up,
 as today.
 
-**prototype §1.** With a catalog style, variations never differ in look (already the rule). When the
+**game-prototype §1.** With a catalog style, variations never differ in look (already the rule). When the
 entry has a demo on the site, prototypes may start from its starter scene, still greybox.
 
 **art-direction: new §3a, "From the catalog".** Replaces §3 when the GDD names an entry:
