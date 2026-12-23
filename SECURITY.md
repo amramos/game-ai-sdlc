@@ -15,7 +15,7 @@ response time and no bounty.
 
 ## What counts
 
-- a hook in the project template (`plugins/game-sdlc/skills/setup-project/project-template/.agents/hooks/`)
+- a hook in the project template (`plugins/amramos-game-skills/skills/setup-project/project-template/.agents/hooks/`)
   that can be bypassed or tricked into allowing what it should block, or into running something it shouldn't;
 - a workflow template (CI, release) that leaks a secret or lets untrusted input run with
   more permission than it should;

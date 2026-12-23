@@ -4,21 +4,28 @@
     "name": "amramos"
   },
   "metadata": {
-    "description": "An AI-assisted development lifecycle for games: from a design interview to a released build, with the owner's judgment as the gate.",
+    "description": "Skills by amramos for making games with AI agents.",
     "version": "0.17.0"
+  },
+  "renames": {
+    "game-sdlc": "amramos-game-skills",
+    "game-sdlc-godot": null
   },
   "plugins": [
     {
-      "name": "game-sdlc",
-      "source": "./plugins/game-sdlc",
-      "description": "The whole process: taste profile, prototypes, art direction by playing, game design and scope, project setup (Godot built in), feature planning, tracking, building with proof, playtests, releases and keeping docs true.",
+      "name": "amramos-game-skills",
+      "source": "./plugins/amramos-game-skills",
+      "description": "From an idea to a released game with AI agents: play first, then design, build and prove it. It guides the process and leaves the coding to the model.",
       "category": "development",
       "keywords": [
         "gamedev",
-        "sdlc",
+        "game-design",
+        "game-development",
+        "prototyping",
+        "playtesting",
         "planning",
         "agents",
-        "playtesting",
+        "skills",
         "godot"
       ]
     }

@@ -35,7 +35,7 @@ reviews and merges.
 
 Whole entries live in [their own repository](https://github.com/amramos/game-sdlc-styles), which publishes the site.
 The plugin ships only what an agent needs to choose a look and try it, and gets it from there. The scripts are in
-`plugins/game-sdlc/skills/browse-styles/scripts/`. After changing an entry:
+`plugins/amramos-game-skills/skills/browse-styles/scripts/`. After changing an entry:
 
 1. `build_gallery.py <site folder>` rebuilds the gallery page. `embed_images.py` packs a demo's images, because Chrome
    blocks textures loaded from neighbouring files.

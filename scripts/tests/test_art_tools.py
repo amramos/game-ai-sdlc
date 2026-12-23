@@ -12,7 +12,7 @@ import unittest
 from unittest import mock
 
 PACKAGE = Path(__file__).resolve().parents[2]
-SCRIPT = PACKAGE / "plugins" / "game-sdlc" / "skills" / "lock-the-look" / "scripts" / "art_tools.py"
+SCRIPT = PACKAGE / "plugins" / "amramos-game-skills" / "skills" / "lock-the-look" / "scripts" / "art_tools.py"
 
 spec = importlib.util.spec_from_file_location("art_tools", SCRIPT)
 art_tools = importlib.util.module_from_spec(spec)

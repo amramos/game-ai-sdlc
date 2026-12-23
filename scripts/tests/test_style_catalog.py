@@ -11,7 +11,7 @@ import unittest
 import zlib
 
 PACKAGE = Path(__file__).resolve().parents[2]
-SKILL = PACKAGE / "plugins" / "game-sdlc" / "skills" / "browse-styles"
+SKILL = PACKAGE / "plugins" / "amramos-game-skills" / "skills" / "browse-styles"
 
 spec = importlib.util.spec_from_file_location("check_entries", SKILL / "scripts" / "check_entries.py")
 check_entries = importlib.util.module_from_spec(spec)

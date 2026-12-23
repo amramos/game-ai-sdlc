@@ -27,7 +27,7 @@ RETIRED = (
     "gdd", "gdd-core", "gdd-handsoff", "godot-architecture", "godot-code-review", "godot-debug", "godot-feature-dev",
     "godot-plan", "godot-refactor", "godot-scene-inspector", "prototype", "setup-godot",
 )
-BANNER = "> Installed from the game-sdlc package (`{source}`); re-run `scripts/{script}` to update.\n\n"
+BANNER = "> Installed from the amramos-game-skills package (`{source}`); re-run `scripts/{script}` to update.\n\n"
 
 
 def with_banner(text: str, source: str, script: str = "install_codex.py") -> str:

@@ -31,7 +31,7 @@ without saying so: read it before working in the engine, its tests or an export.
 
 ## How work runs
 
-The `game-sdlc` skills are the workflow: `plan-and-agree` settles what a feature or a change of
+The `amramos-game-skills` skills are the workflow: `plan-and-agree` settles what a feature or a change of
 mind must deliver, `build-and-prove` builds and proves it, `design-ui` covers anything the player sees,
 and `track-issues` runs the board. Work with an issue starts from that issue and its comments, which carry
 the owner's rulings. Finished work goes to `In Review`; `Done` takes the owner's word.

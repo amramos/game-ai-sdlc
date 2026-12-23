@@ -1,15 +1,15 @@
-# game-ai-sdlc
+# Fun first
 
-**A development lifecycle for making games with AI agents, packaged as a Claude Code plugin.**
+**Skills that take you and your AI agent from an idea to a released game.**
 
-Agents can design with you, build, test and even playtest a game. What they can't do is tell whether
-it's fun. Only you can. So this process is built around one idea:
+Your agent already knows how to code, so these skills don't teach it. They guide both of you through the process: play
+something rough, decide what the game is, agree what "done" means, and prove it was built. How to build it is up to the
+agent. Whether it's fun is up to you.
 
-> **Keep your judgment cheap to give and final.** Agents do the work and find the facts; you make the
-> calls, in short rounds of questions you can answer with "yes, except 3"; and nothing counts as
-> accepted until you've played it.
+> **Your judgment is cheap to give, and final.** Agents do the work and find the facts. You make the calls, in short
+> rounds of questions you can answer with "yes, except 3", and nothing counts as accepted until you've played it.
 
-It covers the whole path, from a one-line idea to a build on itch.io:
+The whole path, from a one-line idea to a build on itch.io:
 
 ```mermaid
 flowchart LR
@@ -39,8 +39,8 @@ again, so old rules don't block new ideas.
 ### Claude Code
 
 ```text
-/plugin marketplace add amramos/game-ai-sdlc
-/plugin install game-sdlc@game-ai-sdlc
+/plugin marketplace add amramos/game-skills
+/plugin install amramos-game-skills@game-ai-sdlc
 ```
 
 Then **turn on auto-update**, once: `/plugin` → **Marketplaces** → `game-ai-sdlc` → **Enable
@@ -49,13 +49,18 @@ without it you won't receive new versions (see [Updating](#updating)). Game proj
 `setup-project` creates turn it on for you: their `.claude/settings.json` registers this marketplace
 with auto-update on, which applies once you trust the project folder.
 
-From a local copy instead of GitHub: `/plugin marketplace add /path/to/game-ai-sdlc`.
+From a local copy instead of GitHub: `/plugin marketplace add /path/to/game-skills`.
 
-It's one plugin, **`game-sdlc`**, with 14 skills. Skills are called as `/game-sdlc:<skill>`.
+It's one plugin, **`amramos-game-skills`**, with 14 skills. Skills are called as `/amramos-game-skills:<skill>`.
 
-**Had `game-sdlc-godot` installed?** It's gone: `setup-project` replaces its setup skill, and its seven
-`godot-*` skills are retired. Remove it once with `/plugin uninstall game-sdlc-godot@game-ai-sdlc`. Games it
-set up keep working.
+**Had it as `game-sdlc`?** This is the same plugin under a new name.
+
+- With auto-update on, there's nothing to do. The old name switches off, and the new one installs the next time you
+  start Claude Code. Without it, run `claude plugin marketplace update game-ai-sdlc` once, then restart.
+- The marketplace is still called `game-ai-sdlc`, so games that already use it keep updating.
+- `game-sdlc-godot` switches off too. `setup-project` replaces its setup skill, and its seven `godot-*` skills are
+  retired. Games it set up keep working.
+- In Copilot or omp, uninstall the old name and install the new one.
 
 ### Codex
 
@@ -75,12 +80,12 @@ and the same hooks registered for each.
 Copilot CLI installs from this marketplace directly:
 
 ```bash
-copilot plugin marketplace add amramos/game-ai-sdlc
-copilot plugin install game-sdlc@game-ai-sdlc
+copilot plugin marketplace add amramos/game-skills
+copilot plugin install amramos-game-skills@game-ai-sdlc
 ```
 
 It reads the skills and a project's `AGENTS.md`. It names skills by their plain
-names (`design-and-scope`, `build-and-prove`): the `game-sdlc:` prefix in the commands below is Claude Code's, and
+names (`design-and-scope`, `build-and-prove`): the `amramos-game-skills:` prefix in the commands below is Claude Code's, and
 Copilot doesn't resolve it. It doesn't run the hooks that
 `setup-project` registers for Claude Code, Codex and omp, the merge guard included, so ask for builds that
 merge themselves only on those clients.
@@ -90,8 +95,8 @@ merge themselves only on those clients.
 omp installs from this marketplace too:
 
 ```bash
-omp plugin marketplace add amramos/game-ai-sdlc
-omp plugin install game-sdlc@game-ai-sdlc
+omp plugin marketplace add amramos/game-skills
+omp plugin install amramos-game-skills@game-ai-sdlc
 ```
 
 omp doesn't auto-update plugins: run `omp plugin upgrade` after each release. A desktop app that
@@ -113,7 +118,7 @@ python scripts/install_antigravity.py --remove # uninstall (only what this scrip
 ```
 
 For one project only, add `--target <project>/.agents/skills`. Skills are named by their plain names
-(`design-and-scope`, `build-and-prove`), without the `game-sdlc:` prefix, which is Claude Code's. Antigravity doesn't run
+(`design-and-scope`, `build-and-prove`), without the `amramos-game-skills:` prefix, which is Claude Code's. Antigravity doesn't run
 the hooks that `setup-project` registers for other clients, so ask for builds that merge themselves
 only on Claude Code, Codex or omp. If a skill doesn't show up, check the Customizations
 panel or run `agy plugin list`, and re-run the script: Antigravity's folder layout has changed between
@@ -129,7 +134,7 @@ new version loads after `/reload-plugins` or in your next session.
 
 ```bash
 claude plugin marketplace update game-ai-sdlc
-claude plugin update game-sdlc@game-ai-sdlc
+claude plugin update amramos-game-skills@game-ai-sdlc
 ```
 
 **To hear about new versions**, watch this repository on GitHub (*Watch → Custom → Releases*): every
@@ -142,7 +147,7 @@ copy of the repository. Skills this package has retired move to a
 
 ## Your first game, step by step
 
-**0. Say what you like — `/game-sdlc:learn-my-taste`** *(optional, once)*
+**0. Say what you like — `/amramos-game-skills:learn-my-taste`** *(optional, once)*
 
 A 15–25 minute interview: games and other media you love, moments that got you, your own game ideas, and what
 spoils a game for you. Then you correct a playback of what it inferred. Out comes one short file in your home
@@ -153,7 +158,7 @@ from it, on its own, for you to take or leave. It's yours: any agent tool reads 
 your repositories quotes it. Later skills ask before adding anything to it. `lock-the-look`,
 `design-and-scope` and `plan-and-agree` offer it when it's missing; say no and they carry on as before.
 
-**1. Find the fun — `/game-sdlc:prototype-and-play`**
+**1. Find the fun — `/amramos-game-skills:prototype-and-play`**
 
 Give it your pitch, in a sentence or two. It answers with a short menu of what the game could be: what
 you do, the camera, the colours, each with games you know. Pick a few, or say "you pick". It builds two
@@ -162,7 +167,7 @@ and which do you drop? What's left changes one thing at a time until you can't p
 out cheaply that it isn't fun. Once one is left, sliders let you tune it as you play. All that's written is
 one page of notes.
 
-**2. Pick the look by playing — `/game-sdlc:lock-the-look`** *(optional, now or later)*
+**2. Pick the look by playing — `/amramos-game-skills:lock-the-look`** *(optional, now or later)*
 
 You see about six looks as pictures and pick two or three. Then you play your own game in each of them: same
 rules, same camera, one short scene. Drop what doesn't work and keep one. If two rounds don't find it, you're
@@ -170,7 +175,7 @@ asked for a reference instead of more guesses. The winner becomes a short style 
 starts from: colours, fonts, sizes, how things move, and how the art was made.
 
 Some of those looks come from a [style catalog](https://amramos.github.io/game-sdlc-styles/) of ten, from chunky
-pixel art to a paper theatre, each with a recipe, Godot code and a demo you can open (`/game-sdlc:browse-styles`
+pixel art to a paper theatre, each with a recipe, Godot code and a demo you can open (`/amramos-game-skills:browse-styles`
 lists them). For a game you're already building, it tries the looks on one of its real scenes.
 
 The first time a game needs made art, it looks at the **art tools** you already have, connected or installed
@@ -179,7 +184,7 @@ pixel art and 3D, and lets you change any line. Your answer is saved on your com
 repository. With nothing set up, it offers the free ones: ComfyUI for pictures, Blender for 3D. It asks before
 anything that costs money or needs installing.
 
-**3. Decide what game it is — `/game-sdlc:design-and-scope`**
+**3. Decide what game it is — `/amramos-game-skills:design-and-scope`**
 
 It starts from those notes, so what you settled by playing isn't asked again. In about three rounds of
 questions, each with a recommendation you can answer with "yes", you settle the three feelings the game
@@ -188,7 +193,7 @@ first version to build. It pushes back on vague answers, and asks what you'd kee
 half of it. For a game you'll sell, it looks up the closest ones first. Story, economy and screens wait
 until you plan them, when there's a game to try them in. Out comes a short GDD.
 
-**4. Set up the repository — `/game-sdlc:setup-project`**
+**4. Set up the repository — `/amramos-game-skills:setup-project`**
 
 It reads your GDD and looks at your computer first, then shows **one list** of everything it will do, with
 its choices already made. You say yes, or change a line. It:
@@ -207,7 +212,7 @@ deleting a folder whose files git couldn't bring back.
 Godot is built in and tested. For Unity, Unreal or a web game it says it hasn't been tried, sets up the
 part every engine shares, and works out the rest with you.
 
-**5. Plan a feature — `/game-sdlc:plan-and-agree <feature>`**
+**5. Plan a feature — `/amramos-game-skills:plan-and-agree <feature>`**
 
 Rounds of questions with recommendations, the feature played through on paper (including a failure),
 and sketches over real screenshots for layout choices. You agree to **one short spec**: what the player
@@ -219,7 +224,7 @@ the promise is broken.
 Away from the keyboard? Say so, and it answers the rounds itself. Those decisions are marked *assumed*,
 each with a runner-up, so when you're back you read only those.
 
-**6. Build it — `/game-sdlc:build-and-prove`**
+**6. Build it — `/amramos-game-skills:build-and-prove`**
 
 Give it a ticket, a feature, an epic or the agreed spec. A big spec can go on the board first, as an epic with one
 feature per part (`track-issues`, Linear or GitHub Issues). It isn't told how to build. Its effort goes into proof:
@@ -240,20 +245,20 @@ Each feature also joins the game's **dev mode**, which `setup-project` puts in f
 boss or level, change your health or items, and tune the numbers as you play. What you save becomes the default, and
 players never get the menu.
 
-**7. Play it — `/game-sdlc:playtest`**
+**7. Play it — `/amramos-game-skills:playtest`**
 
 A panel of blind AI playtesters plays the real window or the game's rules as text, and reports where
 they got confused and what they'd want to play again. Then you play, and send your notes as they come: each one
 gets fixed, comes back to you as a decision, or becomes a ticket, and you hear what happened to every one.
 
-**8. Ship it — `/game-sdlc:release-build`**
+**8. Ship it — `/amramos-game-skills:release-build`**
 
 Ask for a test build and any branch goes to a restricted itch.io page for your testers. Ask for a release and it checks
 `main`, agrees the version with you and tags it. Then CI exports every platform, starts the exported build as a smoke
 test, and uploads it to your public page. A game on Steam gets uploaded to a test branch there, and you make it
 public on Steam's website.
 
-**And when you find a bug,** give it to `/game-sdlc:build-and-prove`: it sees the bug happen first, fixes it, and shows
+**And when you find a bug,** give it to `/amramos-game-skills:build-and-prove`: it sees the bug happen first, fixes it, and shows
 that it's gone.
 
 ---
@@ -317,7 +322,7 @@ that it's gone.
 
 ```text
 .claude-plugin/marketplace.json   the marketplace: one plugin
-plugins/game-sdlc/                the plugin's skills; each engine is a folder in
+plugins/amramos-game-skills/      the plugin's skills; each engine is a folder in
                                   skills/setup-project/engines/
 scripts/install_codex.py          copy the skills into Codex
 scripts/install_antigravity.py    copy the skills into Antigravity

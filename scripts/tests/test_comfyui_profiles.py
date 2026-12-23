@@ -10,7 +10,7 @@ import types
 import unittest
 
 PACKAGE = Path(__file__).resolve().parents[2]
-SKILLS = PACKAGE / "plugins" / "game-sdlc" / "skills"
+SKILLS = PACKAGE / "plugins" / "amramos-game-skills" / "skills"
 
 
 def load(name: str, path: Path):
