@@ -1,5 +1,5 @@
 # Checks the package itself on every pull request: manifests and skills, the scripts' tests, and a
-# fresh instantiation of the Godot project template with its hook tests.
+# project created from setup-project's template with its hook tests.
 name: Check package
 
 on:

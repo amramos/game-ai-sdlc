@@ -1,0 +1,4 @@
+# Godot's cache, and what it generates from tracked files.
+.godot/
+*.import
+*.translation

@@ -1,116 +1,102 @@
 ---
 name: playtest
-description: Playtest a game build — run a panel of blind AI playtesters (playing the real window through screenshots and input, or the game's rules as text), and turn the owner's own playtest into a findings document that maps each finding to its fix and its test. Use after a feature lands, before a release, or when the user asks for a playtest, playtesters, a play session or feedback on how the game plays.
-argument-hint: "What to playtest, and optionally: owner | ai | both"
+description: Playtest a game build — have blind AI playtesters play it, through the real window or its rules as text, and report where they got lost and what they enjoyed; and turn what the owner, or people they gave the game to, noticed while playing into fixes and tickets. Use after a feature lands, before a release, when the user asks for a playtest or playtesters, or when they come back with notes from playing.
+argument-hint: "What to playtest, or your notes from playing"
 ---
 
 # Playtest
 
-Automated tests say the code does what it was told. Only play says whether it was told the right
-thing. **A green suite is not acceptance**, and every gate stays provisional until the owner has
-played the build. AI playtesters are cheap and fast; they find confusion and broken flows early,
-but they don't replace the owner's verdict.
+Tests say the code does what it was told. Only play says whether it was told the right thing. AI playtesters are quick
+to find confusion and broken flows, and then a person has to play: **whether it's fun, fair or finished is the
+owner's call.**
+
+**The owner came back with notes?** Go to §3.
 
 ## 1. Two ways an agent can play
 
-| Mode | What the agent does | Good for | Cost |
-|---|---|---|---|
-| **Real window** | plays the actual build: takes screenshots with numbered click targets, sends input | onboarding, readability, "can a newcomer find the button" | minutes per turn, a screenshot per step |
-| **Headless text** | plays the game's rules through a text interface (state as text, legal actions, act) | balance, learning curves, long sessions, many runs | seconds per action |
+| | What the agent does | Good for |
+|---|---|---|
+| **Real window** | Plays the actual build: sees screenshots, sends clicks and keys | First minutes, readability, "can a newcomer find the button" |
+| **As text** | Plays the game's rules: reads the state, picks from the legal actions | Balance, long sessions, many runs. Seconds per action instead of minutes |
 
-Both need support in the game:
+Both need something in the game. For the window, a debug-only bridge that takes a screenshot with its clickable targets
+numbered and accepts "click 7" or "press ui_accept"; players never get it. For text, rules that run without the screen, and a
+small layer that says what a player can see (never hidden state) and what they can do. If the game has neither, say so
+and offer to add the one that fits the question.
 
-- **Real window** needs a dev-only bridge in the build: it lists clickable targets with numbers,
-  writes a screenshot with those numbers drawn on it, and accepts "click 7", "press ui_accept",
-  "wait". Keep it behind a debug flag; never ship it.
-- **Headless text** needs the game's rules runnable without the scene tree, plus a small text layer:
-  `describe()` (what a player can see — never hidden state), `actions()`, `act(name)`.
+**The owner is using this computer, so the window never opens on their screen.** Start the build yourself, hidden, and
+give the playtester only the bridge: with the project's `python tools/windowed_run.py -- <launch line>`, or, for a page, in a
+headless browser drawn by the graphics card. A project without that tool needs one first (`setup-project`'s
+`engines/godot/project-template/tools/` has it, for any program on Windows). Real windows are heavy: one at a time, closed
+when a session ends. Text sessions can all run together.
 
-If the game has neither yet, say so and offer to add the one that fits the question being asked.
+## 2. The AI panel is blind
 
-## 2. The AI panel is blind by default
+An agent that has read the design plays like its author. So playtesters get only the build and what a player would be
+told.
 
-An agent that has read the design plays like its author. AI playtesters therefore get **only** the
-build (or the text interface) and the instructions a player would see.
+**Start each one in its own folder,** made by:
 
-- **Run [scripts/blind_setup.py](scripts/blind_setup.py) once per playtester** and start it in
-  the folder it prints. A subagent started inside the repository loads `AGENTS.md`, `CLAUDE.md` and
-  the rest automatically, and knows every secret before it plays.
+```bash
+python <this skill>/scripts/blind_setup.py <build or page> [--save <fresh save>] [--base <folder>]
+```
 
-  ```bash
-  python <this skill>/scripts/blind_setup.py <build or page> [--save <fresh save>] [--base <folder>]
-  ```
+It copies the build and the save there, and checks that no project instructions are in the folder or above it, because
+an agent loads those by itself and would know every secret. Start the agent in the `folder:` it prints, with the
+`launch:` line for a page; a real window you start yourself (§1). If it fails, run it again with `--base` outside every project. A `warning:` names a file that loads in
+every folder: check that it says nothing about this game.
 
-  It copies only the build and the save into a new empty folder, so each playtester has its own
-  progress. Then it checks that no `AGENTS.md`, `CLAUDE.md`, `.claude/`, `.codex/`, `.github/` or
-  `docs/` is inside the folder or above it, and prints `folder:` and `launch:` lines. If a check
-  fails it exits non-zero and leaves no folder. Don't start that playtester anywhere else: rerun
-  with `--base` pointing outside every project. A `warning:` line names a user-level instruction
-  file that loads in every folder; read it and make sure it says nothing about this game.
-- Their prompt: the game's name, the launch command and how to send input, a goal like "play one
-  full session as a new player would", and the report format below. Nothing about mechanics or
-  intent.
+**Tell them** the game's name, how to see it and send input, a goal like "play one full session as a new player
+would", and what to report. Nothing about the mechanics, the intent or the dev mode. For a late part, give them a save made by
+normal play from just before it.
 
-Run two to four in parallel, with at least one **cold**: no tutorial and no instructions beyond the
-screen. Before its first input, the cold playtester writes its **ten-second read**: from the first
-screen alone, what it thinks the goal is and what it would do first. That read is the check of what
-the screen teaches on its own; no separate agent makes it.
+**Two to four playtesters, one of them cold:** no tutorial, and no instructions beyond the screen. Before its first
+input it writes its **ten-second read**: from the first screen alone, what the goal seems to be and what it would do
+first.
 
-**Which mode each plays.** Real-window play costs the most and needs the strongest model (vision
-and a long horizon), so spend it where the question needs it:
+**Spend the real window where the screen is the question.** It costs the most and needs a strong model that can see.
+When comparing versions, one plays the leading version in the window and the others play as text, unless the question
+is readability: then every version gets a window. With only small models available, use text, and say the window went
+unplayed.
 
-- When several builds or variations are compared, the real-window playtester plays the **leading**
-  one, and headless playtesters play the others, unless the question is readability (what the
-  screen shows, whether a newcomer finds the button). Then every one gets a real-window playtester.
-- When the model available to playtesters is below mid-size, prefer headless playtesters: small
-  models play a real window badly and their reports blur what the build did with what they misread.
-  Say in the report that the window went unplayed.
+Each one reports:
 
-Each reports:
+- its ten-second read, unchanged (the cold one);
+- what it thinks the goal is, and the strategy it ended up with;
+- the most and the least interesting decision;
+- where it got stuck or confused, with the screenshot or state at that moment;
+- where the game was leading it, whether it knew, and any led moment it took for a free choice;
+- what it skipped reading, what it understood without reading, and which words it didn't understand, and whether it
+  wanted to find out what they meant;
+- anything that looked broken;
+- how much it wants another session, from 1 to 10, and why in a line.
 
-- the cold playtester only: its ten-second read, unchanged since it wrote it;
-- what they think the goal is, and the strategy they ended up using;
-- the most and least interesting decision;
-- where they got stuck or confused, with the screenshot or state at that moment;
-- where the game guided them (a tutorial, a scripted sequence, a forced move): whether they knew
-  they were being guided, and any guided moment they took for a free choice;
-- bugs (anything that looked broken);
-- what they skipped reading;
-- what they understood without reading;
-- which words they didn't understand, and whether they wanted to find out what they meant;
-- how much they'd want another session (1–10), with one line of why.
+Then write a short panel report: what several playtesters agree on first, single findings after, their words kept as
+they said them, and disagreement left visible instead of averaged. End it with **Pillars, felt or not**: for each of the
+GDD's pillars, where playtesters described that feeling without being told, or that nobody did. The playtesters never
+see the pillars.
 
-The three reading questions catch walls of text and restated information, show what the screens
-carry on their own, and separate intrigue that works (they wanted to find out) from confusion that
-blocks (they needed the word and didn't have it).
+Say what the report can't show:
 
-Then write a short panel report: what several playtesters agree on first, single-player findings
-after, quotes kept verbatim, and disagreement left visible rather than averaged. End it with
-**Pillars, felt or not**: for each of the GDD's pillars, where playtesters described that feeling
-without being told, or that nobody did. The playtesters never see the pillars.
+- **How hard the game is for people.** Agents read everything, never tire and often find a game easier than people do. Their
+  scores compare one version with another; they don't set the difficulty.
+- **How it reads, if the interface is still a placeholder.** Players judge what they see as final.
+- **A target that was missed** is reported as missed, with the number.
 
-If the interface is still placeholder (grey boxes, unstyled text), say so at the top of the report:
-players judge whatever they see as final, so their reading findings mean less.
+An informed playtester, one that has read the GDD, answers a different question: "does this match the design?" Label
+it as informed.
 
-An informed playtester (one that has read the GDD) is useful for one different question — "does
-this match the design?" — and must be labelled as informed in the report.
+## 3. When the owner has played
 
-## 3. The owner's playtest is the gate
+Their notes, or those of people they gave the game to, matter more than any panel's. Take every one of them, in their words:
 
-When the owner plays, capture their findings in a document from
-[findings-template.md](findings-template.md), in the repository next to the plan
-(`docs/playtests/<date>-<what>.md`):
+1. **Find the cause** in the game before proposing anything. Several notes are often one problem in something shared,
+   and fixing it there fixes the rest.
+2. **Sort them,** and show the owner the list in one message: what you'll **fix now** (it's broken, or they said what
+   they want), what needs **a decision** from them, with your recommendation, and what is **for later**.
+3. **Fix** the first kind, without waiting for an answer about the rest, with `build-and-prove`'s short path, or its full path for a big one. A decision that would
+   change how the game plays goes to `plan-and-agree`. For later means a ticket (`track-issues`), or the status file
+   if there's no board.
+4. **Report against their list:** each note, what changed, and the test or capture that shows it. None goes missing.
 
-1. **The owner's findings, enriched.** For each: what they saw, the expected behavior, the likely
-   cause found in the code, and a severity. Keep the owner's own words.
-2. **A second reviewer's additions** — a model from another vendor when available — marked as such.
-3. **The iteration record.** After fixing, map **every finding to its fix and to the test that now
-   pins it**. Look for shared causes first: several findings are often one bug in a shared
-   abstraction, and fixing it there fixes ordinary play too.
-
-The feature stays `In Review` until the owner plays the fixed build and says it's accepted.
-
-## 4. Honest numbers
-
-When a playtest or simulation measures something against a target (win rate, session length), report
-the miss as a miss. Never fold a missed target into a passing summary.
+It's accepted when they've played the fixed build and said so.

@@ -1,0 +1,60 @@
+{
+  "extraKnownMarketplaces": {
+    "game-ai-sdlc": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/amramos/game-ai-sdlc.git"
+      },
+      "autoUpdate": true
+    }
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.agents/hooks/run.sh\" check_edit.py",
+            "shell": "bash",
+            "timeout": 30,
+            "statusMessage": "Checking the edited files..."
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.agents/hooks/run.sh\" protect_paths.py",
+            "shell": "bash",
+            "timeout": 10,
+            "statusMessage": "Checking for protected path..."
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.agents/hooks/run.sh\" guard_bash.py",
+            "shell": "bash",
+            "timeout": 30,
+            "statusMessage": "Checking for dangerous command..."
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.agents/hooks/run.sh\" pre_commit_lint.py",
+            "shell": "bash",
+            "timeout": 30,
+            "statusMessage": "Checking before the commit..."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+* text=auto eol=lf
+
+# Never compare these as text or touch their line endings.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.svg -text
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
+*.woff2 binary
+{{ENGINE_GITATTRIBUTES}}

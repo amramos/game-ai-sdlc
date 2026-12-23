@@ -2,7 +2,8 @@
 
 Codex doesn't install Claude Code plugins, so this mirrors every plugins/*/skills/<name>/ folder into
 <target>/<name>/, adds a generated banner after each SKILL.md's frontmatter, and drops a marker file so
-later runs only ever update or remove folders this script created.
+later runs only ever update or remove folders this script created. A skill the package has retired
+moves to <target>-retired/, with anything that was added to it.
 
     python scripts/install_codex.py            # install or update
     python scripts/install_codex.py --check    # exit 1 if anything is missing or stale
@@ -21,6 +22,11 @@ import sys
 
 PACKAGE = Path(__file__).resolve().parents[1]
 MARKER = ".installed-by-game-sdlc"
+RETIRED = (
+    "art-direction", "feature-planning", "feature-planning-core", "feature-planning-handsoff", "game-prototype",
+    "gdd", "gdd-core", "gdd-handsoff", "godot-architecture", "godot-code-review", "godot-debug", "godot-feature-dev",
+    "godot-plan", "godot-refactor", "godot-scene-inspector", "prototype", "setup-godot",
+)
 BANNER = "> Installed from the game-sdlc package (`{source}`); re-run `scripts/{script}` to update.\n\n"
 
 
@@ -56,6 +62,31 @@ def expected_files(name: str, folder: Path, script: str = "install_codex.py") ->
             files[relative] = path.read_bytes()
     files[Path(MARKER)] = f"{name}\n".encode("utf-8")
     return files
+
+
+def retired(target: Path) -> list[Path]:
+    """Folders this script installed for a skill the package has since dropped.
+
+    Only names in RETIRED count, so a package with a plugin missing never looks like a mass retirement. The
+    marker holds the skill's name, so a copy someone renamed isn't one of them either.
+    """
+    return [
+        target / name for name in RETIRED
+        if (target / name / MARKER).is_file() and not (target / name).is_symlink()
+        and (target / name / MARKER).read_text(encoding="utf-8", errors="replace").strip() == name
+    ]
+
+
+def set_aside(folder: Path) -> Path:
+    """Move a retired skill beside the skills folder, where no client loads it. Never deletes: its owner may
+    have added files."""
+    shelf = folder.parent.with_name(f"{folder.parent.name}-retired")
+    shelf.mkdir(parents=True, exist_ok=True)
+    destination, number = shelf / folder.name, 2
+    while destination.exists():
+        destination, number = shelf / f"{folder.name}-{number}", number + 1
+    folder.rename(destination)
+    return destination
 
 
 def main(
@@ -101,6 +132,14 @@ def main(
         for rel, data in wanted.items():
             (destination / rel).parent.mkdir(parents=True, exist_ok=True)
             (destination / rel).write_bytes(data)
+
+    for folder in retired(args.target):
+        if args.check:
+            problems.append(f"retired: {folder.name}")
+        elif args.dry_run:
+            print(f"would set aside {folder}")
+        else:
+            print(f"set aside {folder} -> {set_aside(folder)}")
 
     for line in problems:
         print(line)

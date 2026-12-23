@@ -1,7 +1,7 @@
 {
   "name": "game-sdlc",
   "version": "0.17.0",
-  "description": "An AI-assisted development lifecycle for games, engine-agnostic: taste profile, GDD interview, prototypes, art direction, feature planning, tracking, agent teams, playtests, releases, bug intake and keeping docs true.",
+  "description": "An AI-assisted development lifecycle for games. The whole process: taste profile, prototypes, art direction by playing, game design and scope, project setup (Godot built in), feature planning, tracking, building with proof, playtests, releases and keeping docs true.",
   "author": {
     "name": "amramos"
   },
@@ -12,6 +12,7 @@
     "sdlc",
     "planning",
     "agents",
-    "playtesting"
+    "playtesting",
+    "godot"
   ]
 }

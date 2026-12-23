@@ -12,6 +12,11 @@ transcript excerpt or a screenshot helps a lot. For anything security-related, s
 ## Pull requests
 
 - Keep each pull request to one change, and say why in its description.
+- A skill's name is an instruction that says what it does: `lock-the-look`, `design-ui`, `playtest`. Not the document
+  it makes (`gdd`), a thing (`style-catalog`) or an "-ing" word (`issue-tracking`). Leave out "game": every skill here
+  is for games. Some tools drop a skill whose plain name another pack already uses, so avoid one a popular pack has,
+  like `prototype`. When one is renamed, its description says which name it replaces, so older projects still find it.
+  The names that don't follow this yet are being changed one at a time.
 - Write skills in plain, direct English. Constrain mechanisms, never creative taste.
 - Run the checks before opening it. CI runs the same three:
 
@@ -26,9 +31,24 @@ transcript excerpt or a screenshot helps a lot. For anything security-related, s
 `main` is protected: every change goes through a pull request, CI must pass, and the maintainer
 reviews and merges.
 
+## The style catalog
+
+Whole entries live in [their own repository](https://github.com/amramos/game-sdlc-styles), which publishes the site.
+The plugin ships only what an agent needs to choose a look and try it, and gets it from there. The scripts are in
+`plugins/game-sdlc/skills/browse-styles/scripts/`. After changing an entry:
+
+1. `build_gallery.py <site folder>` rebuilds the gallery page. `embed_images.py` packs a demo's images, because Chrome
+   blocks textures loaded from neighbouring files.
+2. `check_entries.py <site folder>` checks fields, files, word budgets, frames and that demo pages are safe. The site's
+   CI runs it, pinned to a release.
+3. `export_plugin.py <site folder>` rewrites the plugin's `styles/` and checks it. Open a pull request here with that.
+
+An entry lists `godot` only with a Godot render compared with its web frame. When the web frame changes, the check
+fails until the port is rendered and compared again. Rebuild it from the entry's `godot-port/`.
+
 ## Versions
 
-Both plugins share one version, `MAJOR.MINOR.PATCH`. A release bumps it, because auto-update only
+The plugin's version is `MAJOR.MINOR.PATCH`. A release bumps it, because auto-update only
 delivers a change that comes with a new version. How to cut one is in the README.
 
 - **Patch** (0.7.0 → 0.7.1): existing behavior now does what it already promised. A skill misread,

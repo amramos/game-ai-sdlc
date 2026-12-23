@@ -1,4 +1,4 @@
-"""Tests for comfyui-art's model profiles, hardware check and graph building (no real GPU or ComfyUI)."""
+"""Tests for generate-local-art's model profiles, hardware check and graph building (no real GPU or ComfyUI)."""
 
 from __future__ import annotations
 
@@ -21,9 +21,11 @@ def load(name: str, path: Path):
     return module
 
 
-profiles = load("comfyui_profiles_t", SKILLS / "comfyui-art" / "scripts" / "profiles.py")
-comfy = load("comfy_t", SKILLS / "comfyui-art" / "scripts" / "comfy.py")
-image_sources = load("image_sources_t", SKILLS / "art-direction" / "scripts" / "image_sources.py")
+profiles = load("comfyui_profiles_t", SKILLS / "generate-local-art" / "scripts" / "profiles.py")
+comfy = load("comfy_t", SKILLS / "generate-local-art" / "scripts" / "comfy.py")
+# Keeps the tests away from the real, private preference of whoever runs them.
+NO_PREFERENCE = {"GAME_SDLC_TASTE": str(Path(__file__).resolve().parent / "no-such-folder")}
+art_tools = load("art_tools_t", SKILLS / "lock-the-look" / "scripts" / "art_tools.py")
 
 
 def gpu(name: str, gb: float, index: int = 0) -> dict:
@@ -90,7 +92,7 @@ class RecommendTests(unittest.TestCase):
 
     def test_every_profile_names_its_prompting_notes_and_they_exist(self) -> None:
         for name, p in profiles.PROFILES.items():
-            self.assertTrue((SKILLS / "comfyui-art" / p["prompting"]).is_file(), name)
+            self.assertTrue((SKILLS / "generate-local-art" / p["prompting"]).is_file(), name)
         self.assertIn(profiles.DEFAULT, profiles.ORDER)
         self.assertEqual(set(profiles.ORDER), set(profiles.PROFILES))
 
@@ -220,20 +222,20 @@ class ImageSourcesProfileTests(unittest.TestCase):
     def test_a_small_card_is_offered_the_compressed_profile_with_its_missing_files(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "ComfyUI" / "models").mkdir(parents=True)
-            inv = image_sources.inventory(env={"COMFYUI_ROOT": tmp}, which=lambda _n: None, ping=lambda _u: False,
+            inv = art_tools.inventory(places={}, env={**NO_PREFERENCE, "COMFYUI_ROOT": tmp}, which=lambda _n: None, ping=lambda _u: False,
                                           hw={"gpus": [gpu("NVIDIA GeForce GTX 1660 Ti", 6)], "ram_mb": 16384})
         c = inv["comfyui"]
         self.assertEqual(c["profile"], "zimage-gguf")
         self.assertIn("diffusion_models/*z*image*turbo*.gguf", c["missing_models"])
-        text = image_sources.render(inv)
+        text = art_tools.render(inv)
         self.assertIn("untested here", text)
         self.assertIn("GTX 1660 Ti", text)
 
     def test_hardware_with_no_profile_says_none_fits(self) -> None:
-        inv = image_sources.inventory(env={}, which=lambda _n: None, ping=lambda _u: False,
+        inv = art_tools.inventory(places={}, env={**NO_PREFERENCE}, which=lambda _n: None, ping=lambda _u: False,
                                       hw={"gpus": [], "ram_mb": None})
         self.assertIsNone(inv["comfyui"]["profile"])
-        self.assertIn("none for this hardware", image_sources.render(inv))
+        self.assertIn("none for this hardware", art_tools.render(inv))
 
 
 if __name__ == "__main__":

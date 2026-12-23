@@ -112,13 +112,13 @@ def main() -> int:
 
     # The style catalog ships entries that every user's agent reads and whose demo pages run in
     # users' browsers; its own checker holds the rules, so the skill and reviewers use the same ones.
-    catalog = PACKAGE / "plugins/game-sdlc/skills/style-catalog"
+    catalog = PACKAGE / "plugins/game-sdlc/skills/browse-styles"
     if catalog.is_dir():
         spec = importlib.util.spec_from_file_location("check_entries", catalog / "scripts" / "check_entries.py")
         check_entries = importlib.util.module_from_spec(spec)
         assert spec.loader is not None
         spec.loader.exec_module(check_entries)
-        problems += [f"style-catalog/styles/{p}" for p in check_entries.check_catalog(catalog / "styles", plugin=True)]
+        problems += [f"browse-styles/styles/{p}" for p in check_entries.check_catalog(catalog / "styles", plugin=True)]
 
     for agent in sorted(PACKAGE.glob("plugins/*/agents/*.md")):
         fields = frontmatter(agent.read_text(encoding="utf-8"))
@@ -127,7 +127,8 @@ def main() -> int:
         problems += [f"{agent.relative_to(PACKAGE).as_posix()}: {p}" for p in strict_yaml_problems(fields or {})]
 
     for path in sorted(PACKAGE.rglob("*")):
-        if not path.is_file() or ".git" in path.parts or "__pycache__" in path.parts:
+        # worktrees/ holds other sessions' whole copies of this package.
+        if not path.is_file() or {".git", "__pycache__", "worktrees"} & set(path.relative_to(PACKAGE).parts):
             continue
         if path.suffix not in {".md", ".json", ".yml", ".py", ".toml", ".html", ".gd", ".tscn", ".sh"}:
             continue
@@ -139,7 +140,7 @@ def main() -> int:
                     problems.append(f"{rel}: must not be published: {match.group(0)!r}")
         mentions_placeholders = "{{" in text.replace("{{PLACEHOLDERS}}", "")
         if TEMPLATE_MARK not in path.parts and mentions_placeholders and path.suffix in {".md", ".json"}:
-            if "template" not in path.name and "agent-merges/" not in rel:
+            if "template" not in path.name and "fragments" not in path.parts:
                 problems.append(f"{rel}: unfilled {{{{placeholder}}}} outside the project template")
         if path.suffix == ".md" and TEMPLATE_MARK not in path.parts:
             # Code blocks and inline code aren't links: shader code such as `float[16](0., 8.)` would
@@ -150,15 +151,6 @@ def main() -> int:
                     continue
                 if not (path.parent / target).exists():
                     problems.append(f"{rel}: broken link {target}")
-
-    # The agent-merges ADR ships in two plugins (setup-godot writes it on day one, team-lead-handsoff
-    # when it's missing); the two copies must stay identical.
-    copies = [
-        PACKAGE / "plugins/game-sdlc/skills/team-lead-handsoff/agent-merges-adr-template.md",
-        PACKAGE / "plugins/game-sdlc-godot/skills/setup-godot/agent-merges/agent-merges-adr-template.md",
-    ]
-    if len({copy.read_bytes() for copy in copies if copy.is_file()}) != 1 or not all(c.is_file() for c in copies):
-        problems.append("the two agent-merges ADR templates are missing or differ; keep them identical")
 
     for line in problems:
         print(line)

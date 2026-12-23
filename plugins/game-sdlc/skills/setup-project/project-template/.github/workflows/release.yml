@@ -1,0 +1,87 @@
+# Export every platform, start the exported Linux build as a smoke test, and upload each platform to itch.io.
+#   a tag vX.Y.Z   -> the public page (vars.ITCH_GAME), as version X.Y.Z, which the build itself also shows
+#   Run workflow   -> the test page (vars.ITCH_PLAYTEST_GAME), from any branch, as <the game's version>+<commit>
+# Needs: secret BUTLER_API_KEY; variables ITCH_USER, ITCH_GAME, ITCH_PLAYTEST_GAME.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Two uploads to one page would race, so the later run waits. Releases and test builds have a line each,
+# because GitHub keeps only one run waiting, and a test build must not push a release out of it.
+concurrency:
+  group: release-${{ github.event_name }}
+  cancel-in-progress: false
+
+env:
+  BUTLER_VERSION: "15.32.0"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # First, so a missing setting or a wrong tag fails before the long export.
+      - name: Version and page
+        id: target
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          ITCH_USER: ${{ vars.ITCH_USER }}
+          ITCH_GAME: ${{ vars.ITCH_GAME }}
+          ITCH_PLAYTEST_GAME: ${{ vars.ITCH_PLAYTEST_GAME }}
+        run: |
+          set -euo pipefail
+          : "${BUTLER_API_KEY:?Add the BUTLER_API_KEY repository secret}"
+          : "${ITCH_USER:?Set the ITCH_USER repository variable}"
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            version="$(python tools/ci/version.py "${GITHUB_REF_NAME#v}")"
+            game="${ITCH_GAME:?Set the ITCH_GAME repository variable}"
+          else
+            version="$(python tools/ci/version.py)"
+            version="$version+$(git rev-parse --short HEAD)"
+            game="${ITCH_PLAYTEST_GAME:?Set the ITCH_PLAYTEST_GAME repository variable}"
+            if [ "$game" = "$ITCH_GAME" ]; then
+              echo "ITCH_PLAYTEST_GAME and ITCH_GAME name the same page: a test build would replace the public one."
+              exit 1
+            fi
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "page=$ITCH_USER/$game" >> "$GITHUB_OUTPUT"
+          echo "Version $version, to $ITCH_USER/$game"
+
+      - uses: ./.github/actions/setup-engine
+        with:
+          export-templates: "true"
+
+      - name: Export every platform
+        run: python tools/ci/export_all.py --out build
+
+      - name: Smoke-test the exported build
+        run: bash tools/ci/export_smoke_test.sh
+
+      - name: Upload to itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          PAGE: ${{ steps.target.outputs.page }}
+          VERSION: ${{ steps.target.outputs.version }}
+        run: |
+          set -euo pipefail
+          curl -fsSL -o butler.zip "https://broth.itch.zone/butler/linux-amd64/$BUTLER_VERSION/archive/default"
+          unzip -q butler.zip -d butler
+          chmod +x butler/butler
+          for dir in build/*/; do
+            channel="$(basename "$dir")"
+            if [ "$channel" = "test-only" ]; then continue; fi
+            ./butler/butler push "$dir" "$PAGE:$channel" --userversion "$VERSION"
+          done

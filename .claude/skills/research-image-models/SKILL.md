@@ -1,16 +1,16 @@
 ---
 name: research-image-models
-description: Keep comfyui-art's model profiles current — research which open image models run in ComfyUI at each video-memory tier, add a new profile when one is clearly better (never changing a released one), check that existing download sources still resolve, and open a pull request with sources and test steps. Use when the maintainer asks to research, refresh or update the image models or ComfyUI profiles, and on the monthly scheduled run. Also covers marking a profile tested after a real run on a GPU.
+description: Keep generate-local-art's model profiles current — research which open image models run in ComfyUI at each video-memory tier, add a new profile when one is clearly better (never changing a released one), check that existing download sources still resolve, and open a pull request with sources and test steps. Use when the maintainer asks to research, refresh or update the image models or ComfyUI profiles, and on the monthly scheduled run. Also covers marking a profile tested after a real run on a GPU.
 ---
 
 # Research image models
 
-`plugins/game-sdlc/skills/comfyui-art/scripts/profiles.py` lists the model profiles `comfy.py`
+`plugins/game-sdlc/skills/generate-local-art/scripts/profiles.py` lists the model profiles `comfy.py`
 can run and suggests one from the user's graphics card. This skill keeps that list current. It runs
 in this repository, by the maintainer or on a monthly schedule, never inside a game project.
 
 Read first: `profiles.py`, the `RELEASED` table in `scripts/tests/test_comfyui_profiles.py`,
-`comfyui-art/SKILL.md` §0 and `build_graph` in `comfy.py`.
+`generate-local-art/SKILL.md` §0 and `build_graph` in `comfy.py`.
 
 ## The rules
 
@@ -61,10 +61,10 @@ For each new profile:
   included), a name that says model and build (`<model>-<build>`), and `"tested": False`;
 - place it in `ORDER`; set `superseded_by` on any profile it replaces;
 - add its line to `RELEASED` in the test file;
-- add its row to the table in `comfyui-art/SKILL.md` §0, and update the README's ComfyUI line if
+- add its row to the table in `generate-local-art/SKILL.md` §0, and update the README's ComfyUI line if
   the tiers changed;
 - a new family also needs: its graph in `comfy.py`'s `build_graph`, its latent node in `LATENT`, a
-  graph test, and a prompting notes file in `comfyui-art/references/`, headed as starting notes
+  graph test, and a prompting notes file in `generate-local-art/references/`, headed as starting notes
   like `prompting-sdxl.md`.
 
 When you need an example in a note or test, keep it neutral and vary the genre (`AGENTS.md`).
