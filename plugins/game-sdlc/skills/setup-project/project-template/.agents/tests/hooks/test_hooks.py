@@ -121,11 +121,10 @@ class ShellGuardTests(unittest.TestCase):
     def setUp(self) -> None:
         self.root = Path(tempfile.mkdtemp()).resolve()
         self.temp = Path(tempfile.mkdtemp()).resolve()
-        self.env = mock.patch.dict(os.environ, {name: str(self.temp) for name in ("TEMP", "TMP", "TMPDIR")})
-        self.env.start()
-
-    def tearDown(self) -> None:
-        self.env.stop()
+        # These folders are in the system's temporary one, where every delete is allowed.
+        temporary = mock.patch.object(guard_bash, "_temp_roots", return_value=[self.temp])
+        temporary.start()
+        self.addCleanup(temporary.stop)
 
     def assert_allowed(self, command: str) -> None:
         self.assertIsNone(guard_bash.reason_for(command, self.root), command)
@@ -163,7 +162,7 @@ class ShellGuardTests(unittest.TestCase):
             "rm -rf *",
             "rm -rf ../elsewhere",
             "rm -rf $TARGET",
-            "Remove-Item -Recurse -Force C:/",
+            f"Remove-Item -Recurse -Force {'C:/' if os.name == 'nt' else '/'}",
             f'Remove-Item -Recurse -Force "{self.temp}"',
         ]
         for command in commands:
@@ -215,9 +214,11 @@ class DeleteGuardTests(unittest.TestCase):
         self._git("add", "-A")
         self._git("-c", "user.email=test@example.com", "-c", "user.name=test", "commit", "-q", "-m", "base")
         # The temporary folder is allowed whatever it holds, so these tests keep it elsewhere.
-        env = mock.patch.dict(os.environ, {name: str(self.root.parent / "temp") for name in ("TEMP", "TMP", "TMPDIR")})
-        env.start()
-        self.addCleanup(env.stop)
+        names = {name: str(self.root.parent / "temp") for name in ("TEMP", "TMP", "TMPDIR")}
+        roots = [self.root.parent / "temp"]
+        for patch in (mock.patch.dict(os.environ, names), mock.patch.object(guard_bash, "_temp_roots", return_value=roots)):
+            patch.start()
+            self.addCleanup(patch.stop)
 
     def _git(self, *arguments: str) -> None:
         subprocess.run(["git", *arguments], cwd=self.root, check=True, capture_output=True)
@@ -348,6 +349,11 @@ class DeleteGuardTests(unittest.TestCase):
             "find . -name old -exec rm -rf {} +", "cd $DIR && rm -rf levels", f"rm -rf '{self.root.parent}/temp'",
             f"rm -rf '{self.root.parent}/another-game'",
         )
+
+    def test_the_folder_holding_the_repository_is_kept_even_in_a_temporary_one(self) -> None:
+        with mock.patch.object(guard_bash, "_temp_roots", return_value=[self.root.parent.parent]):
+            self.assert_denied("rm -rf ..", f"rm -rf '{self.root.parent}'")
+            self.assert_allowed(f"rm -rf '{self.root.parent}/another-game'")
 
     def test_a_worktree_is_judged_by_its_own_files_and_never_deleted_whole(self) -> None:
         self._git("worktree", "add", "-q", ".claude/worktrees/one", "-b", "one")

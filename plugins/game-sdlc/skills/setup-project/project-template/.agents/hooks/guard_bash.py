@@ -339,6 +339,8 @@ def _target_reason(raw_target: str, base: Path | None, root: Path) -> str | None
     if target is None:
         return f"'{raw_target}' can't be resolved to a folder."
     root = root.resolve()
+    if target != root and _inside(root, target):
+        return f"'{raw_target}' holds this whole repository. Ask the owner to delete it."
     checkout = _checkout(target)
     if checkout is None or not _inside(checkout, root):
         # Outside git, or this repository sits inside a bigger one: then only the root's own rules apply.
