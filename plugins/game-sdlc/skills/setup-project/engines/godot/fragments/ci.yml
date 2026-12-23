@@ -1,0 +1,13 @@
+      - name: Script lint and format
+        run: |
+          pip install "gdtoolkit==4.*"
+          files="$(git ls-files '*.gd' ':(exclude)addons/**')"
+          if [ -n "$files" ]; then
+            gdformat --check $files
+            gdlint $files
+          fi
+
+      - uses: ./.github/actions/setup-engine
+
+      - name: Game tests
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gexit

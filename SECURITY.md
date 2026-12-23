@@ -1,6 +1,6 @@
 # Security
 
-These plugins give AI agents instructions, and `setup-godot` installs hooks and scripts that run on
+These plugins give AI agents instructions, and `setup-project` installs hooks and scripts that run on
 your machine and in your CI. A problem in them could reach everyone who installs the package, so
 reports are welcome.
 
@@ -15,9 +15,9 @@ response time and no bounty.
 
 ## What counts
 
-- a hook in the project template (`plugins/game-sdlc-godot/skills/setup-godot/project-template/.agents/hooks/`)
+- a hook in the project template (`plugins/game-sdlc/skills/setup-project/project-template/.agents/hooks/`)
   that can be bypassed or tricked into allowing what it should block, or into running something it shouldn't;
-- a workflow template (CI, release, bug intake) that leaks a secret or lets untrusted input run with
+- a workflow template (CI, release) that leaks a secret or lets untrusted input run with
   more permission than it should;
 - a skill that tells an agent to do something unsafe with credentials, files or repositories.
 

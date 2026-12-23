@@ -32,7 +32,6 @@ FORBIDDEN = ("agents.md", "claude.md", ".claude", ".codex", ".github", "docs")
 USER_CONFIG = (".claude", ".codex")
 USER_INSTRUCTIONS = (Path(".claude") / "CLAUDE.md", Path(".codex") / "AGENTS.md")
 EXECUTABLE_SUFFIXES = {".exe", ".x86_64", ".x86_32", ".arm64", ".app", ".sh", ".bat", ".cmd"}
-PROTO_CLI = Path(__file__).resolve().parents[2] / "prototype" / "scripts" / "proto_cli.mjs"
 
 
 def problems_inside(folder: Path) -> list[str]:
@@ -88,16 +87,7 @@ def quote(path: Path | str) -> str:
 def launch_lines(build: Path) -> list[str]:
     """How to start the build from the playtest folder, by kind of build."""
     if build.is_file() and build.suffix.lower() in {".html", ".htm"}:
-        lines = [
-            f"launch: {build.resolve().as_uri()}?blind",
-            f"cold: {build.resolve().as_uri()}?blind&tutorial=off",
-        ]
-        if PROTO_CLI.is_file():
-            lines += [
-                f"headless: node {quote(PROTO_CLI)} {quote(build.name)}",
-                f"headless-cold: node {quote(PROTO_CLI)} --no-tutorial {quote(build.name)}",
-            ]
-        return lines
+        return [f"launch: {build.resolve().as_uri()}"]
     if build.is_dir() and (build / "index.html").is_file():
         # Web exports usually need to be served, not opened as a file.
         return [

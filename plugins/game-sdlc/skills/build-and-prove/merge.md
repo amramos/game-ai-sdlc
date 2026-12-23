@@ -1,7 +1,8 @@
 # Merging it yourself
 
 The project's preference is `.agents/merge-policy.json`: agents may merge when it has
-`"agent_merges_to_main": true`. The project's merge guard reads it too. When the owner asked this run
+`"agent_merges_to_main": true`. The project's merge guard reads it too, and refuses a
+merge that it or CI doesn't allow; the review is yours to check. When the owner asked this run
 to merge and it doesn't say that:
 
 - **There's no such file:** their request settles it. Add `{"agent_merges_to_main": true}` on the
@@ -14,7 +15,7 @@ to merge and it doesn't say that:
 missing. Nothing else is waiting on it, so there's no reason to rule on it in their place.
 
 1. **Post each pass of the review as its own comment,** word for word, ending with the marker for the
-   commit that pass judged. The project's merge guard reads it:
+   commit that pass judged. The merge guard of an older project reads it, and it shows anyone what was judged:
 
    ```text
    <!-- game-sdlc-review: approve sha=<full commit sha> -->
@@ -35,5 +36,5 @@ missing. Nothing else is waiting on it, so there's no reason to rule on it in th
 
 A project's `AGENTS.md` may name an older skill's merge checklist. These steps meet it.
 
-The merge is provisional until the owner has played it. Keep the epic itself at `In Review`, and say in
-the report that it's merged, with the tag.
+The merge is provisional until the owner has played it. So the pull request says `Ref` for its issues, not `Closes`,
+which would mark them Done. They stay `In Review`, and the report says it's merged, with the tag.

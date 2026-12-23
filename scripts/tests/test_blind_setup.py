@@ -59,15 +59,8 @@ class BlindSetupTests(unittest.TestCase):
         self.assertEqual(code, 0, err)
         folder = self.folder_from(out)
         self.assertEqual(sorted(p.name for p in folder.iterdir()), ["fresh.sav", "game.html"])
-        self.assertIn("?blind", out)
-        self.assertIn("tutorial=off", out)
+        self.assertIn(f"launch: {(folder / 'game.html').as_uri()}", out)
         self.assertIn(f"save: {folder / 'fresh.sav'}", out)
-
-    def test_page_gets_the_headless_runner_command(self) -> None:
-        code, out, _ = self.run_main(str(self.build), "--base", str(self.base))
-        self.assertEqual(code, 0)
-        self.assertIn("proto_cli.mjs", out)
-        self.assertIn("--no-tutorial", out)
 
     def test_fails_and_cleans_up_when_a_build_folder_carries_instructions(self) -> None:
         build = self.root / "export"

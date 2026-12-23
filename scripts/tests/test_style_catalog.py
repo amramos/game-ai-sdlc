@@ -11,7 +11,7 @@ import unittest
 import zlib
 
 PACKAGE = Path(__file__).resolve().parents[2]
-SKILL = PACKAGE / "plugins" / "game-sdlc" / "skills" / "style-catalog"
+SKILL = PACKAGE / "plugins" / "game-sdlc" / "skills" / "browse-styles"
 
 spec = importlib.util.spec_from_file_location("check_entries", SKILL / "scripts" / "check_entries.py")
 check_entries = importlib.util.module_from_spec(spec)
@@ -142,6 +142,13 @@ class StyleCatalogTests(unittest.TestCase):
         self.assertIn("assets belongs on the catalog site", found)
         self.assertIn("catalog.html belongs on the catalog site", found)
 
+    def test_the_godot_code_stays_on_the_site(self) -> None:
+        plugin = self.plugin_copy()
+        (plugin / "index.md").write_text(INDEX.replace("[web]", "[web, godot]"), encoding="utf-8")
+        self.assertEqual(check_entries.check_catalog(plugin, plugin=True), [])
+        (plugin / "sample-look" / "godot.md").write_text("# Godot\n", encoding="utf-8")
+        self.assertIn("godot.md belongs on the catalog site", "\n".join(check_entries.check_catalog(plugin, plugin=True)))
+
     def test_the_plugin_has_a_size_budget(self) -> None:
         plugin = self.plugin_copy()
         (plugin / "sample-look" / "preview.webp").unlink()
@@ -159,6 +166,7 @@ class StyleCatalogTests(unittest.TestCase):
         (self.entry / "frames" / "key-scene.png").write_bytes(png(1280, 720))
         (self.entry / "assets").mkdir()
         (self.entry / "assets" / "images.js").write_text("window.IMAGES = {};", encoding="utf-8")
+        (self.entry / "godot.md").write_text("# Godot\n", encoding="utf-8")
         plugin = Path(self.tmp.name) / "plugin"
         self.assertEqual(export_plugin.export(self.styles, plugin), [])
         shipped = sorted(p.relative_to(plugin).as_posix() for p in plugin.rglob("*") if p.is_file())
@@ -166,6 +174,18 @@ class StyleCatalogTests(unittest.TestCase):
                                    "sample-look/framings/top-down.md", "sample-look/preview.webp",
                                    "sample-look/recipe.md", "sample-look/style.md", "sample-look/web.md"])
         self.assertEqual(check_entries.image_size(plugin / "sample-look" / "preview.webp"), (640, 360))
+
+    @unittest.skipUnless(importlib.util.find_spec("PIL"), "export needs Pillow")
+    def test_export_stops_at_a_site_problem_and_leaves_the_plugin_alone(self) -> None:
+        export_spec = importlib.util.spec_from_file_location("export_plugin", SKILL / "scripts" / "export_plugin.py")
+        export_plugin = importlib.util.module_from_spec(export_spec)
+        assert export_spec.loader is not None
+        export_spec.loader.exec_module(export_plugin)
+        (self.styles / "index.md").write_text(INDEX.replace("[web]", "[web, godot]"), encoding="utf-8")
+        plugin = self.plugin_copy()
+        found = "\n".join(export_plugin.export(self.styles, plugin))
+        self.assertIn("has no godot.md", found)
+        self.assertTrue((plugin / "sample-look" / "preview.webp").is_file())
 
     def test_lists_keep_commas_inside_parentheses(self) -> None:
         self.assertEqual(check_entries.split_list("[a, b (c, d), e]"), ["a", "b (c, d)", "e"])

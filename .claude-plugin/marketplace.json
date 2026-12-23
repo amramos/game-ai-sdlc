@@ -11,16 +11,16 @@
     {
       "name": "game-sdlc",
       "source": "./plugins/game-sdlc",
-      "description": "The engine-agnostic process: taste profile, GDD interview, prototypes, art direction, feature planning, tracking, agent teams, playtests, releases, bug intake and keeping docs true.",
+      "description": "The whole process: taste profile, prototypes, art direction by playing, game design and scope, project setup (Godot built in), feature planning, tracking, building with proof, playtests, releases and keeping docs true.",
       "category": "development",
-      "keywords": ["gamedev", "sdlc", "planning", "agents", "playtesting"]
-    },
-    {
-      "name": "game-sdlc-godot",
-      "source": "./plugins/game-sdlc-godot",
-      "description": "The Godot 4 engine pack: sets up a repo agents can work in safely (contract, ADRs, hooks, CI, itch release), plus Godot workflow skills and agents.",
-      "category": "development",
-      "keywords": ["gamedev", "godot", "gdscript", "gut", "ci"]
+      "keywords": [
+        "gamedev",
+        "sdlc",
+        "planning",
+        "agents",
+        "playtesting",
+        "godot"
+      ]
     }
   ]
 }

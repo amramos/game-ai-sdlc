@@ -1,0 +1,22 @@
+{{ENGINE_GITIGNORE}}
+
+# Builds, and screenshots taken to judge a screen: made again whenever they're needed.
+/build/
+/export/
+/captures/
+
+# Personal client settings, and machine paths the hooks read (written by setup-project).
+.claude/settings.local.json
+.claude/worktrees/
+.claude/*.log
+.agents/local/
+
+# System and editor leftovers.
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.swp
+*~
+__pycache__/
+*.py[cod]

@@ -2,8 +2,9 @@
 
 Two places, so nobody mistakes one for the other:
 
-- **The checks file** is what was agreed: `docs/plans/<slug>-checks.md`, or wherever the project keeps
-  its plans. It's committed before the build and holds no results.
+- **The checks file** is what was agreed. A spec from `plan-and-agree` is one already; otherwise it's
+  `docs/plans/<slug>-checks.md`, or wherever the project keeps its plans. It's committed before the
+  build and holds no results.
 - **The results and the report** go on the pull request. With no pull request to post on, save them
   beside the checks file after the review.
 
@@ -26,7 +27,8 @@ Ask only for what's missing:
   lists it. Never merge two that could have different results.
 - **It covers failure too:** cancelling, losing, running out, coming back later, where they apply.
 - **It names its judge:** `test`, `capture`, `measured`, `playthrough`, or `owner plays` for feel,
-  look and fun. Never dress up one of those as a test.
+  look and fun. Never dress up one of those as a test. An AI playtester works from screenshots, so
+  what's heard is `measured` or `owner plays`.
 
 **Tie each check to its promise.** When a check measures something easier than the promise itself,
 mark it as a stand-in and say what it leaves out, even when the plan's own requirement is the
@@ -64,7 +66,8 @@ With no level given, ask. If the owner's away, assume **playable**.
 
 An example row, for a rhythm game that promises "hits feel on the beat, whatever you play through":
 
-`| 3 | Every hit in the recorded run is judged within 30 ms of its sound | R4 | measured | One wired headset; wireless delay isn't covered |`
+`| 3 | Every hit in the recorded run is judged within 30 ms of its sound | R4 | measured | One wired
+headset; wireless delay isn't covered |`
 
 ## Statuses
 
@@ -109,11 +112,11 @@ One page: the pull request's description, and your last message.
 - <decision> — <the alternative>
 
 **For you to play**
-- <where to start, what to try, what to look for>
+- <where to start (the dev mode's jump, if there is one), what to try, what to look for>
 
 **Reviewed by:** <model and vendor, or why it wasn't another vendor> · **Results:** <link>
 ```
 
 It's `delivered` only when every check is `Proven`, `Waived` or `Owner plays`, nothing else that was
-asked for is missing, and the reviewer agrees the promise is kept, or can only be judged by playing. The build's story, the agents used and the
-review rounds stay out unless the owner asks.
+asked for is missing, and the reviewer agrees the promise is kept, or can only be judged by playing.
+The build's story, the agents used and the review rounds stay out unless the owner asks.

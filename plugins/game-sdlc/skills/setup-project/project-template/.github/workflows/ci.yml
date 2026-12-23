@@ -1,0 +1,29 @@
+# Runs on every pull request and on main. Branch protection, where the plan has it, should require this
+# workflow's `test` job.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Agent hooks and skill copies
+        run: |
+          python -m unittest discover -s .agents/tests -v
+          python .agents/scripts/sync_skills.py --check
+
+{{ENGINE_CI}}

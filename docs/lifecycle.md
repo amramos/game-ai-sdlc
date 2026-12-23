@@ -7,98 +7,110 @@ what each one produces, and the failure that taught it.
 
 ---
 
-## 1. Design — `gdd` or `gdd-handsoff`
+## 0. Find the fun — `prototype-and-play`
 
-**Produces:** a GDD with a pitch, comparables, three pillars, the core loop, mechanics with their
-values, a worked example, an interface section, a glossary, a first playable, a scope boundary and
-open questions.
+**Produces:** a rough browser game the owner wants another go at, and one page of notes. Or a cheap no.
 
-The original GDD came out of a long conversation with an AI. `gdd` turns that into an interview with
-research agents on the side. `gdd-handsoff` is for people who won't sit through an interview. Its
-design starts from a weakness: a design nobody steered tends to be the *average* game. So it collects
-the few inputs that carry taste (games you love, one you find boring, a pick between three concepts),
-and checks the rest with gates and blind playtesters instead of opinions. Everything it assumes is
-listed for the owner on one page.
+The GDD used to come first. It took an hour or more of questions before anything could be played, and
+the first play often contradicted it. Whether an idea is fun is the riskiest question a new game has,
+and no document answers it.
 
-- **Design before code.** The GDD was the second commit, before any game code. Agents build from
-  documents; without one, each session invents its own version of the game.
-- **Three pillars, not a governing rule.** The first version had one rule that decided every cut.
-  Written as an absolute ("every verdict is a contradiction"), agents applied it literally and cut
-  variety the game needed. Pillars replaced it: the three feelings the whole game is built to give,
-  each with a test question, written plainly and never as interface or plot. When two pull apart,
-  the owner decides at that moment.
-- **The interface is designed, not defaulted.** A game that played well still looked like a web page,
-  because nothing before the build said how information reaches the player. The GDD now has an
-  interface section, the style guide covers the interface, and the `game-ui` skill holds ten
-  commandments distilled from thirteen talks on game UI (the literature is in `research/game-ui/`).
+- **A menu, not an interview.** Owners recognise what they want faster than they can describe it. The
+  menu offers what you do, the camera and the colours, each with a known game beside it.
+- **Compare one thing at a time.** When the idea and the camera change together, nobody can tell which
+  one worked.
+- **Drop, don't pick a favourite.** The best of three dull games still wins a vote. A version stays only
+  if the owner wants another go.
+- **One level until it's fun.** Prototypes grew menus, levels and generated art before anyone had played
+  them, and were thrown away whole.
+- **The owner is the playtester.** AI playtesters scored prototypes highly that the owner couldn't
+  follow. Here the agent only checks that each version works.
+
+## 1. Lock the look — `lock-the-look` (optional)
+
+**Produces:** a playable scene in the chosen look, and a short style guide made from it.
+
+Generated art drifts one asset at a time. A fixed reference that every generation starts from, chosen once by
+you, is what keeps fifty assets looking like one game.
+
+- **Picked by playing, before the project exists.** Looks used to be chosen from four still pictures each, after
+  the GDD and the setup. Stills hide how a look moves and whether you can read it in a hurry, and choosing late
+  meant rewriting the GDD and the project's settings whenever another medium won.
+- **Pictures narrow, play decides.** Six pictures cost little. Two or three playable scenes are what you judge.
+- **Different in medium, never only in colour.** An early test gave three directions that were all pixel art,
+  because the first reference was.
+- **Two rounds, then a reference.** Guessing again rarely gets closer than asking what you have in mind.
+- **The tools are yours, the look is the game's.** Which art tools you pay for or like is true of you in every
+  game, so it's saved once, on your computer. What made a game's look is true of that game, so its style guide
+  records it, and wins there. Before, only a few tools were known, and people who had others were still pointed at
+  those.
+- **What's already set up comes first,** and free tools fill the gaps: ComfyUI for pictures, Blender for 3D.
+- **You pick, not a critic.** A second model was scoring still pictures for an owner who was going to play the
+  game anyway.
+
+## 2. Decide what game it is — `design-and-scope`
+
+**Produces:** a short GDD: the pitch, three pillars, the loop and the rules in words, what the whole game
+is, what's in and out, and the first version to build.
+
+This used to be a long interview that settled everything before anything was built. Most of it was decided
+too early to be decided well: story, economy and screens are easier to judge with a game in front of you.
+
+- **Only what can't wait.** A question is asked now if its answer changes the pillars, the size, the
+  platform or the first version. The rest is written down with the moment it will be decided.
+- **What play settled isn't asked again.** The rules come from the prototype.
+- **No numbers in the GDD.** Speeds and timings change every time someone plays, and a design document full
+  of them is long, soon wrong, and read as law. They stay in the prototype's notes, then in the game.
+- **Three pillars, not a governing rule.** One rule that decided every cut was applied literally by agents,
+  and cut variety the game needed. Pillars are the feelings the whole game is built to give, each with a
+  question a feature can fail. When two pull apart, the owner decides at that moment.
+- **Look for what a feature breaks.** "Which pillar does it serve?" let everything in, because anything can
+  claim one. Asking what it weakens, what it brings with it and what already does its job is what cuts.
+- **Count what there is to make; never estimate how long it takes.** A whole list with its numbers shows
+  when a game has grown too big. Hours are guesses that look like facts, from people and agents alike.
+- **One reader who wasn't there.** The author can't see a gap they remember the answer to. A fresh agent
+  with only the GDD finds it.
 - **`[OPEN]` instead of a guess.** An agent that meets a gap fills it with something plausible, and
-  plausible is how a game drifts from what you meant. Marking undecided things as decisions made
-  agents ask instead of invent.
-- **A glossary with one meaning per word.** Agents use terms literally in code. Two meanings for one
-  word turned into two systems.
-- **The current design, not its history; every value stated or marked.** Blind reviewers building
-  from an early SDLC GDD found prototype history in the mechanics and the scoring values in a file
-  they didn't have. The unmarked gaps read as settled. The GDD now states rules with one sentence of
-  why, and calls a missing value a mistake to report.
-- **A taste profile, kept apart from the generators.** Games built hands-on and hands-off came out
-  very differently: the hands-off ones needed more correction and felt more generic, because the
-  owner's opinions only reached a run through a short intake. `taste-profile` writes those opinions
-  down once, for every project. Its first test shaped it. Choosing between two things the owner
-  liked mostly got "both", and the real answer was in the conditions; dealbreakers said more than any
-  other round. In playback the owner kept the inferred *reasons* and cut every inferred *genre or
-  aesthetic*. So the profile holds reasons only, asks before every addition, and only the agents that
-  judge see all of it: an agent that drafts options puts whatever it's shown into every option.
-- **A builder's read before handover.** Sections written one at a time can contradict each other in
-  ways no single section shows. One blind agent builds from the GDD alone and logs every decision it
-  had to invent; nothing on the first playable's path may stay open.
+  plausible is how a game drifts from what you meant. Marking undecided things made agents ask.
+- **A glossary with one meaning per word.** Agents use terms literally in code. Two meanings for one word
+  turned into two systems.
+- **The current design, not its history.** Agents building from an early GDD took its history for rules and
+  its unmarked gaps for settled answers.
+- **A taste profile that filters instead of inspiring.** Games built without the owner felt more generic,
+  because the owner's opinions only reached a run through a few questions. `learn-my-taste` writes them down
+  once, for every project. It holds reasons, never genres or looks. At first only one agent, a judge, could
+  read all of it, so that favourite ideas wouldn't end up in every game. That took pages of rules, and the
+  judge itself put one theme into several unrelated games. Now any agent reads it, and a favourite theme is
+  only offered: once per game, never the same idea twice, and the owner takes it or leaves it.
 
-## 2. Try it cheaply — `prototype` (optional)
+## 3. Foundations — `setup-project`
 
-**Produces:** a chosen core mechanic, written back into the GDD.
+**Produces:** a repository where building can start, after one list and one yes.
 
-The first real code in the original project was the core resolution rule plus a small harness to try
-it. Prototypes make that step deliberate: two or three versions of the core, compared by playing them
-rather than by imagining them, before any repository exists to be wasted.
+- **Look before asking, and before installing.** Every setup used to ask a round of questions the GDD and
+  the machine already answered, and agents kept downloading an engine that was already there. Now a script
+  finds what's installed, and the owner sees choices, not questions.
+- **Safeguards are code.** No commits to `main`, protected vendored and generated files, every script
+  checked as it's edited. A rule that depends on remembering it gets forgotten.
+- **A guard that cries wolf teaches agents to go around it.** Half of what the old delete guard refused
+  was no recursive delete at all: it read a later command's flags as the delete's. It now asks one
+  question, whether git or a rebuild could bring the folder back.
+- **Few rules, with a ceiling.** The first template loaded about 1,700 words into every session, and projects
+  grew it to three times that. It's now under 900 with a limit in the file itself, and what each engine
+  does wrong without saying so is a separate list, read when it matters.
+- **No instructions on how to develop.** The skills and agents that described how to plan, build and debug
+  were almost never used outside one project, and newer models don't need them.
+- **The dev mode is there from the first feature,** started by a file the engine never exports, so the game
+  holds no reference to it and an export can be checked for it.
+- **One seam per engine.** Most of a setup has nothing to do with the engine. What does is one folder, so
+  another engine is an addition, not a second copy.
+- **The owner is using the screen.** Test and capture runs used to open real game windows, which took the
+  keyboard and made the computer unusable for hours. Now they run on a hidden desktop, and a hook refuses a
+  game window that nobody asked to see.
 
-- **Legible to the owner, not just to agents.** Early prototypes printed their text interface onto
-  the page; agents could play them, and the owner clicked at random. Each now states what it tests,
-  teaches itself in 3–5 guided steps, and draws the state where it lives in the GDD's camera.
-- **The values come back, not the story.** The write-back copies the tuned numbers and the rules the
-  code decided without saying, rewrites the affected sections whole, and leaves the history in a
-  prototype report.
+## 4. Plan — `plan-and-agree`
 
-## 3. Foundations — `setup-godot`
-
-**Produces:** a repository an agent can work in safely from the first commit.
-
-- **Day-one ADRs** for folder structure, test framework, text-only scenes and no global event bus.
-  Without written decisions, every new session re-opened them.
-- **Hooks before code.** No commits to `main`, protected vendor and config files, every script
-  checked as it's edited. A rule that depends on remembering it gets forgotten; a hook that runs on
-  every edit doesn't.
-- **Several clients, one contract.** Claude Code, Codex and omp share `AGENTS.md`, the hooks and the roles,
-  so switching tools never means switching rules.
-
-## 4. Look — `art-direction` (optional)
-
-**Produces:** style frames, a palette, size rules and the exact prompt that made them, in `docs/art/`.
-
-Generated art drifts one asset at a time. A fixed reference that every generation starts from, chosen
-once by you, is what keeps fifty assets looking like one game.
-
-The first test of the hands-off route produced three directions that were all pixel art: the panel had
-assumed the medium from the GDD's main reference, and art direction only varied the palette. Now
-directions must differ in medium when the style was assumed, so the first time you see the game's
-look, you also see what else it could have been.
-
-Art direction used to reach for a local ComfyUI install first, even when the agent running it could
-generate images itself or the user had an image service connected, and it asked for the install
-without saying what ComfyUI was. Now it lists what can already make images, the agent's own tools
-and what's on the machine, before suggesting anything, and explains each install it offers.
-
-## 5. Plan — `feature-planning`
-
-**Produces:** a decisions ledger (yours) and a plan (the agents').
+**Produces:** one spec you agree to: the promise, the decisions and the checks.
 
 This is the phase with the clearest origin story. A boss system was planned, built and fully tested.
 Every test passed, and the owner rejected it the first time they played it. The plan had been
@@ -108,23 +120,28 @@ nothing in the process had checked that the two matched.
 So planning now approves the **experience first**: a walkthrough of what the player sees and does,
 including a failure path, before any file list. For layout decisions, the options are drawn over real
 screenshots next to examples from shipped games, because prose can't be judged by eye. Every plan
-lists how it could pass its tests and still be wrong. Risky work starts with a playable slice that the
+asks how it could pass its tests and still be wrong. Risky work starts with a playable slice that the
 owner plays before anything else gets built.
 
-Two refinements came later:
+What changed since:
 
 - **Rounds with recommendations.** The questions were often worth answering but tiring. Asking every
   question that's ready in one round, each with a recommended answer that "yes" accepts (borrowed from
   [Matt Pocock's grilling skill](https://github.com/mattpocock/skills)), made a round take a minute.
-- **The ledger.** The owner read the questions and answers, not the long plan, and trusted the plan
-  to match. The ledger makes that trust checkable: the plan cites each decision, and a reviewer checks
-  that every decision is in the plan and that the plan invents none.
-- **One outside reviewer, not a panel.** Hands-off planning used to put three or four agents on every
-  round: a designer, a player advocate, a skeptic and, for the GDD, a market analyst. A before/after
-  test on two invented games and two model tiers showed that nearly all the disagreement came from the
-  skeptic on another vendor's model. The same-model designer re-derived the lead's answers, and the
-  panel's splits were buried where the owner didn't read them. Now the lead answers, one reviewer from
-  another vendor checks each round, and every assumed decision carries the reviewer's answer as its
+- **One spec, not two documents.** The owner read the questions and answers, not the long plan, so
+  planning used to write a decisions ledger for them and a plan for the agents, plus a script and a
+  reviewer to check that the two matched. Across ten real features the pair came to about 5,800 words,
+  and nearly half of the plan was how to build it, which newer models work out better from the code.
+  Now there's one spec, and nothing to keep in step.
+- **The requirements are the checks.** Each says what someone could see and who judges it, and
+  `build-and-prove` is judged against that same list. The finish level is asked early, because
+  "done" had meant a rough version to the builder and a finished one to the owner.
+- **One outside reviewer, not a panel.** Hands-off planning used to put three or four agents on
+  every round: a designer, a player advocate, a skeptic and, for the GDD, a market analyst. A
+  before/after test on two invented games and two model tiers showed that nearly all the
+  disagreement came from the skeptic on another vendor's model. The same-model designer re-derived
+  the lead's answers, and the panel's splits were buried where the owner didn't read them. Now the
+  lead answers, one reviewer from another vendor checks them, and every assumed decision carries a
   runner-up. The first version lost a taste-profile opening on the mid-size model, because the
   reviewer put it in a note the lead never read; it now goes among the reviewer's answers. The test
   is in `research/agent-usage/`.
@@ -138,58 +155,29 @@ Two refinements came later:
 - **Each moment, not one screen.** The sketches of one game's main view started out strong and then
   grew, round by round, into one screen that tried to show every mechanic at once. The rules already
   said to build each screen from the moment, but nothing asked which moments a view serves or when
-  each element appears. Screen specs now list the moments, and every element says which ones it's
-  shown in.
+  each element appears. The note written for each screen now says what shows in which moment.
+- **A picture for the menus, not only rules.** Agents that had read every interface rule still drew menus that
+  looked like web pages. Rules catch that, but they don't say what to draw. So you pick the look of the menus once,
+  from versions drawn over your own game, and every later screen follows it. The long spec per screen went: it ran
+  to thousands of words, and the picture and half a page say the same.
+- **A way straight to the new part.** The owner is the only judge of feel, and in a game that runs for hours
+  a new boss could be an evening away. Each feature now adds its own jump, values and numbers to a dev mode,
+  so judging it takes a minute, and the owner sets a number instead of describing it to an agent.
 
-## 6. Track — `issue-tracking`
+## 5. Track — `track-issues`
 
-**Produces:** an epic with one feature per work package.
+**Produces:** an epic with one feature per part of the spec, or a single feature for a small one.
 
 - **Two levels, no stories.** Story tickets once made up about 70% of the board and were almost never
   read. A story-sized piece of work is a checklist line now.
 - **Rulings live in issue comments,** and agents read them before writing code. That's how a decision
   made on a Tuesday survives into Friday's session.
-- **Agents stop at `In Review`.** "Done" means the owner looked at it. An agent marking its own work
-  done is reviewing itself.
+- **`Done` takes the owner's word.** It means the owner looked at it, so an agent marking its own work done is
+  reviewing itself. When the owner says it's done, the agent moves it.
+- **Tasks live in one place.** Status files used to list epics and their states too. Every session paid to read
+  that copy, and it was out of date. With a board, the documents don't list tasks at all.
 
-## 7. Build — `team-lead`
-
-**Produces:** a pull request per owner checkpoint, a short report and a story page.
-
-- **The lead decides, developers build.** Architecture is settled in the brief, interfaces are agreed
-  before anyone starts, and each developer owns its files.
-- **Review from another vendor.** A model reviewing code written by its own kind tends to share its
-  blind spots. Reviews by a different vendor's model found real bugs that same-model review missed.
-- **Fix with a failing test first, or decline with a reason.** Both are recorded.
-- **Explicit models on every agent, never above the session's.** An agent inherits the session's
-  model and its usage cap; three agents on one capped model died mid-run. Narrow work runs a tier
-  down.
-- **Most of a run's cost is context, not output.** One UI overhaul (15 hours, 6 of them
-  stopped at usage limits) showed where it went: a lead re-reading about 500k tokens on every call,
-  small fixes made inside agents resumed at 200k tokens, an integrator stage every package waited
-  on, critic loops that couldn't converge on stills, five PRs for an owner who merged them at once.
-  Hence build cards, brief reports, fresh small agents for fixes, scene hooks instead of an
-  integrator, capped review and critic rounds, and a PR per checkpoint.
-- **Whole epics overnight.** Several epics were built unattended, each piece reviewed. Every gate
-  stayed provisional until the owner played the result.
-- **Hands-off means no setup questions mid-run.** The first hands-off test stopped on three questions:
-  an ADR to allow agent merges, no branch protection on a free private repo, and no second account for
-  the reviewer. Each is now settled ahead of time or by default:
-  - setup records agent merges on day one;
-  - the reviewer's verdict is a PR comment carrying the commit it approved;
-  - a merge guard hook stands in for branch protection.
-- **The review cap ends the review, not the run.** A later run stopped its whole epic on its first
-  package because the reviewer still requested changes after two cycles, and the guard accepted only
-  the reviewer's approval. Now the lead rules on what's left and merges on a ruling marker the guard
-  accepts after two reviewer verdicts; a PR stops only for data, security or repository rules.
-- **A second agent has to see something different.** An audit of every place the package spawned
-  agents kept the ones that see differently: blind playtesters, the builder's read, another vendor's
-  reviewer, research that keeps web pages out of the lead's context. It trimmed the ones that only
-  played a role on the same model. Rules that relied on an agent's obedience became scripts (the
-  Codex review runner, which can't fall back silently; the blind-playtest folder; the GDD and ledger
-  checks), because a script holds on every model and the users' models vary.
-
-### Build and prove — `build-and-prove` (on trial)
+## 6. Build — `build-and-prove`
 
 **Produces:** the agreed checks, committed; then a pull request with the results and a one-page
 report. A bug fix or small change takes a shorter path, judged by the builder.
@@ -209,28 +197,43 @@ report. A bug fix or small change takes a shorter path, judged by the builder.
 - **Merge only what was delivered.** With nothing stacked on the pull request, unfinished or disputed
   work can wait for the owner, so no agent has to rule on it in their place.
 - **What isn't proven comes first.** Long reports where every row says "delivered" don't get read.
+- **It replaced a team of agents.** A lead used to split the work between developer agents, with a brief, a review
+  and a report for each piece. One interface overhaul took 15 hours that way, and most of its cost was agents
+  re-reading what others had done.
+- **Review from another vendor.** A model reviewing code written by its own kind tends to share its blind
+  spots. Reviews by a different vendor's model found real bugs that same-model review missed.
+- **A second agent has to see something different.** Blind playtesters, another vendor's reviewer and research that
+  keeps web pages out of the way earn their cost. An agent that only plays a role on the same model doesn't.
+- **Settle a hands-off run before it starts.** The first one stopped on three setup questions. Now a merge guard
+  stands in for branch protection, and the reviewer's verdict is a comment, so no second account is needed.
 
-## 8. Play — `playtest`
+## 7. Play — `playtest`
 
-**Produces:** blind AI playtest reports and the owner's findings, mapped to fixes and tests.
+**Produces:** blind AI playtest reports and an answer to every note the owner brings back from playing.
 
 - **"A green suite is not acceptance."** The rejected boss system passed every test.
 - **Blind means blind.** On the first AI playtest panel, playtesters were started inside the
   repository and loaded its instructions automatically, so they knew every boss trick before playing.
   Blind playtesters now start from an empty folder.
-- **Findings to fixes to tests.** After one playtest, fifteen findings went into a document and each
-  was mapped to its fix and the test that pins it. Four of them turned out to be one bug each in a
+- **Look for the shared cause.** After one playtest, four of fifteen findings turned out to be one bug each in a
   shared piece of code. Fixing them there fixed ordinary play too.
+- **Every note gets an answer.** Fixed, asked back as a decision, or a ticket. The separate findings document
+  is gone: it was one more copy of what the board and the pull request say.
+- **AI players often find a game easier than people do.** Their scores compare versions; they never set the
+  difficulty.
 
-## 9. Ship — `release`
+## 8. Ship — `release-build`
 
-**Produces:** a build on a restricted (playtest) or public itch.io page.
+**Produces:** a test build on a restricted itch.io page, a release on the public one, or an upload to Steam.
 
-The original project shipped one bug that only existed in the exported build: the export silently
-dropped settings that the editor showed and the tests never noticed. So the release pipeline boots the
-**exported** build before uploading it.
+- **Start the exported build before uploading it.** The original project shipped a bug that only existed there:
+  the export silently dropped settings that the editor showed, and the tests never noticed.
+- **Agents could never find it.** The first version, `release`, ran only when the owner typed its name. Owners say
+  "put it on itch" instead, and games ended up with release skills of their own. Those did more: a button that uploads any branch, a tag
+  on the real `main`, and steps for a failed upload. This version brings that back, and answers to plain words.
+- **Steam's last step is the owner's.** Steam doesn't let a script make a build public.
 
-## 10. Keep it true — `docs-cleanup` and `design-change`
+## 9. Keep it true — `clean-up-docs`
 
 **Produces:** documents that guide agents without blocking ideas.
 
@@ -242,13 +245,10 @@ that limit, which the owner threw away. Two principles came out of it:
   of date.
 - **Mechanism, not taste.** Rules may protect the repository, but never decide creative calls.
 
-`docs-cleanup` runs at the end of every epic to delete stale text and flag rules that police taste.
-`design-change` is the procedure for reversing a decision on purpose: state the cost once, build it,
-and close the record (a new ADR, superseded notes, a dated GDD amendment).
+`build-and-prove` corrects whatever its own work made untrue, in the same pull request, and `clean-up-docs` is the
+full sweep, when the owner asks. Reversing a decision used to have its own skill, `design-change`. Most times it was
+called, the owner was redesigning a screen, and a change of mind is planned like anything else. So `plan-and-agree`
+does it: it says once what the change costs, and no document still says the old thing afterwards.
 
-## 11. Bugs — `bug-intake`
-
-**Produces:** triaged bugs and fix pull requests that start from a failing test.
-
-The newest piece, and the least tested. Issue text is untrusted input, so agents only act on labels
-that only maintainers can apply, with a daily cap and nothing but the model key in reach.
+An automatic pipeline for bug reports, `bug-intake`, was dropped because no game had set it up. It's in the history (0.17.0
+and earlier) if one ever needs it.
