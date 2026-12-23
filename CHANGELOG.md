@@ -1,7 +1,70 @@
 # Changelog
 
-What changed in each version of the `game-sdlc` and `game-sdlc-godot` plugins, newest first. Both
-plugins are released together under one version.
+What changed in each version of the `amramos-game-skills` plugin, newest first. Up to 0.17.0 it was called
+`game-sdlc`, and was released together with `game-sdlc-godot`.
+
+## 0.18.0 — 2026-12-24
+
+A new name, and a lighter process. The skills told agents how to write code and split work, and asked for a full
+design document before anything could be played. Now they guide the process, guard the project and ask for proof, and
+leave how to build to the model. 28 skills in two plugins become 14 in one, with about half the text.
+
+**The new name.** `game-sdlc` is now `amramos-game-skills`, so `/game-sdlc:playtest` is
+`/amramos-game-skills:playtest`. The repository is `amramos/game-skills`, and the old address still works. The
+marketplace is still called `game-ai-sdlc`.
+
+- With auto-update on, the old name switches off by itself and the new plugin installs the next time you start Claude
+  Code. Without it, run `claude plugin marketplace update game-ai-sdlc`, then restart.
+- `game-sdlc-godot` is retired and switches off too.
+
+**What to run now**
+
+| Before | Now |
+|---|---|
+| `gdd`'s interview, `game-prototype` | `prototype-and-play`: play rough browser games first, until one is fun |
+| `gdd`, `gdd-handsoff` | `design-and-scope`: a short GDD around the game you liked playing |
+| `art-direction` | `lock-the-look`: pick the look by playing the game in it |
+| `setup-godot` | `setup-project`: Godot built in, and a shared part for other engines |
+| `feature-planning`, `feature-planning-handsoff`, `design-change` | `plan-and-agree`: one short spec, with the checks that will prove it |
+| `team-lead`, `team-lead-handsoff` | `build-and-prove`: builds it its own way, then a model from another vendor judges the proof |
+| `issue-tracking` | `track-issues` |
+| `release` | `release-build`: also test builds, recovering a failed upload, and Steam |
+| `taste-profile` | `learn-my-taste` |
+| `style-catalog` | `browse-styles` |
+| `comfyui-art` | `generate-local-art` |
+| `game-ui` | `design-ui` |
+| `docs-cleanup` | `clean-up-docs` |
+| `playtest` | `playtest`, shorter |
+
+**Removed:** the seven `godot-*` skills, all the agents, and `bug-intake`. Give a bug to `build-and-prove`
+instead.
+
+**New in projects made by `setup-project`**
+
+- A dev mode: jump to any part of the game, change values and tune numbers while playing. An export that contains it
+  fails.
+- Hidden test windows. On Windows, a test that has to draw the game runs on a desktop you never see, with no sound, and
+  a hook refuses a game window nobody asked for. On macOS and Linux the window still shows.
+- A delete guard that asks whether the loss could be undone, so agents can clear what git can bring back.
+
+**Not proven yet:** no game has gone from idea to release with these skills, nothing has been uploaded to Steam with
+them, and only Godot projects have been tried.
+
+**Existing projects:** nothing has to change. The new skills recognise the old names in a project's documents, and your
+taste profile and art tools stay where they are.
+
+- Run `clean-up-docs` once: it takes out instructions that point at retired skills, and tasks repeated from the board.
+- To get the hidden windows in a Godot project, copy `tools/hidden_desktop.py` and `tools/windowed_run.py` from
+  `setup-project`'s Godot template.
+- To get the new delete guard and the window check in a Godot project, copy those two tools, then the template's
+  `.agents/hooks/` and `.agents/tests/`, with the Godot template's on top. `check_edit.py` replaces
+  `validate_gdscript.py`: change that name in `.claude/settings.json`, `.codex/hooks.json` and
+  `.omp/hooks/pre/project-safeguards.ts`, and delete the old file. In `.claude/settings.json`, also change the
+  matcher `Bash` to `Bash|PowerShell`: until then, the guards don't see PowerShell commands. Keep any change you made to
+  a hook yourself, and run the hook tests.
+- Codex and Antigravity users update their copy of the repository and re-run `python scripts/install_codex.py` or
+  `python scripts/install_antigravity.py`. Retired skills move to a `skills-retired` folder beside the others. In
+  Copilot or omp, uninstall the old name and install the new one.
 
 ## 0.17.0 — 2026-12-02
 

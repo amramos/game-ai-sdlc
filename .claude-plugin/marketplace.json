@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Skills by amramos for making games with AI agents.",
-    "version": "0.17.0"
+    "version": "0.18.0"
   },
   "renames": {
     "game-sdlc": "amramos-game-skills",
