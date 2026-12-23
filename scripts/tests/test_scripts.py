@@ -14,7 +14,7 @@ from unittest import mock
 import zipfile
 
 PACKAGE = Path(__file__).resolve().parents[2]
-SETUP = PACKAGE / "plugins" / "game-sdlc" / "skills" / "setup-project"
+SETUP = PACKAGE / "plugins" / "amramos-game-skills" / "skills" / "setup-project"
 GODOT = SETUP / "engines" / "godot"
 
 
@@ -152,7 +152,7 @@ class FindInstalledTests(unittest.TestCase):
 class InstallCodexTests(unittest.TestCase):
     def test_banner_goes_after_the_frontmatter(self) -> None:
         text = install_codex.with_banner("---\nname: x\n---\n\n# Title\n", "plugins/p/skills/x/SKILL.md")
-        self.assertTrue(text.startswith("---\nname: x\n---\n\n> Installed from the game-sdlc package"))
+        self.assertTrue(text.startswith("---\nname: x\n---\n\n> Installed from the amramos-game-skills package"))
         self.assertTrue(text.endswith("# Title\n"))
 
     def test_every_skill_name_is_unique_across_plugins(self) -> None:

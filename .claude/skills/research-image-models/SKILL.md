@@ -5,7 +5,7 @@ description: Keep generate-local-art's model profiles current — research which
 
 # Research image models
 
-`plugins/game-sdlc/skills/generate-local-art/scripts/profiles.py` lists the model profiles `comfy.py`
+`plugins/amramos-game-skills/skills/generate-local-art/scripts/profiles.py` lists the model profiles `comfy.py`
 can run and suggests one from the user's graphics card. This skill keeps that list current. It runs
 in this repository, by the maintainer or on a monthly schedule, never inside a game project.
 

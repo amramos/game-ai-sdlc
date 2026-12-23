@@ -11,7 +11,7 @@ import unittest
 from unittest import mock
 
 PACKAGE = Path(__file__).resolve().parents[2]
-SCRIPT = PACKAGE / "plugins" / "game-sdlc" / "skills" / "playtest" / "scripts" / "blind_setup.py"
+SCRIPT = PACKAGE / "plugins" / "amramos-game-skills" / "skills" / "playtest" / "scripts" / "blind_setup.py"
 
 spec = importlib.util.spec_from_file_location("blind_setup", SCRIPT)
 blind_setup = importlib.util.module_from_spec(spec)

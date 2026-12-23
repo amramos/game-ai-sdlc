@@ -8,7 +8,7 @@ argument-hint: "Optional: a screen, scene or capture to review"
 
 Interfaces built by agents fail in a recognisable way. They look like a web page or an app, they explain what the
 screen already shows, and their elements are there because a template had them. The reasons and sources behind each
-commandment are in the [research page](https://github.com/amramos/game-ai-sdlc/blob/main/research/game-ui/README.md).
+commandment are in the [research page](https://github.com/amramos/game-skills/blob/main/research/game-ui/README.md).
 
 **The project wins.** The owner's rulings, the GDD and the style guide (`docs/art/art-direction.md`) override
 anything here except a ban. **Elements are judged against the game's pillars,** in the GDD or `AGENTS.md`. With none

@@ -112,7 +112,7 @@ def main() -> int:
 
     # The style catalog ships entries that every user's agent reads and whose demo pages run in
     # users' browsers; its own checker holds the rules, so the skill and reviewers use the same ones.
-    catalog = PACKAGE / "plugins/game-sdlc/skills/browse-styles"
+    catalog = PACKAGE / "plugins/amramos-game-skills/skills/browse-styles"
     if catalog.is_dir():
         spec = importlib.util.spec_from_file_location("check_entries", catalog / "scripts" / "check_entries.py")
         check_entries = importlib.util.module_from_spec(spec)

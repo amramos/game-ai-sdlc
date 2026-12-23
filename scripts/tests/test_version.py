@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 
-GODOT = Path(__file__).resolve().parents[2] / "plugins/game-sdlc/skills/setup-project/engines/godot/project-template"
+GODOT = Path(__file__).resolve().parents[2] / "plugins/amramos-game-skills/skills/setup-project/engines/godot/project-template"
 SCRIPT = GODOT / "tools" / "ci" / "version.py"
 PROJECT = b'config_version=5\r\n\r\n[application]\r\n\r\nconfig/name="Kite Post"\r\nconfig/version="0.1.0"\r\n'
 

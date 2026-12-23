@@ -21,7 +21,7 @@ import tempfile
 import time
 
 PACKAGE = Path(__file__).resolve().parents[1]
-SETUP = PACKAGE / "plugins" / "game-sdlc" / "skills" / "setup-project"
+SETUP = PACKAGE / "plugins" / "amramos-game-skills" / "skills" / "setup-project"
 # What AGENTS.md, CLAUDE.md and the status page may come to on the first day, in words.
 LOADED_EVERY_SESSION = 900
 # Same shape instantiate.py fills; GitHub Actions expressions (${{ ... }}) are not placeholders.
